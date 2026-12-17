@@ -1,0 +1,19 @@
++- forkpoint - run ------------------------------------------------------------+
+| Run A  PASS  exit 0   41 steps   python calc.py 2                            |
+| Run B  FAIL  exit 1   33 steps   python calc.py 0                            |
+|                                                                              |
+| Runs agree for 29 steps, then FORK                                           |
+|   calc.py:15  in compute()                                                   |
+|   EXCEPTION  B raises ZeroDivisionError: division by zero                    |
+|     unwinds 3 frames, skipping 2 steps that A runs                           |
+|                                                                              |
+| The runs never rejoin after the fork.                                        |
+| Output identical (stdout and stderr).                                        |
+|                                                                              |
+| A,B ===============================+--------------- A --------------- exit 0 |
+|                                    \--------------- B --------------- exit 1 |
+|                                                                              |
+|   2 divergences (1 EXCEPTION, 1 EXIT) - 73% of steps aligned                 |
+|                                                                              |
+| Report: .forkpoint/2026-12-17_1412_flaky/report.html (opened in browser)     |
++------------------------------------------------------------------------------+

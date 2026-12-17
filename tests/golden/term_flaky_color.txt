@@ -1,0 +1,39 @@
+[2m╭─[0m[1m forkpoint[0m[2m · flaky [0m[2m──────────────────────────────────────────────────────────╮[0m
+[2m│[0m [1;38;5;214mRun A[0m  [2m#4 [0m  [1mPASS[0m  exit 0   seed 1187   41,233 steps   [2mpython run_report.py[0m   [2m│[0m
+[2m│[0m [1;38;5;51mRun B[0m  [2m#13[0m  [1;31mFAIL[0m  exit 1   seed 3117   41,240 steps   [2mpython run_report.py[0m   [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m Runs agree for 18,204 steps, then [1;31mFORK[0m                                       [2m│[0m
+[2m│[0m   [1mdedupe.py:41[0m  in pick_canonical()[2m  · loop @38, iteration 3[0m                 [2m│[0m
+[2m│[0m   [1;31mCONTROL[0m  [38;5;214mA → line 42 (then)[0m    [38;5;51mB → line 44 (else)[0m                          [2m│[0m
+[2m│[0m   because  [1m`name.lower() == best.lower()`[0m was  [38;5;214mTrue (A)[0m  vs  [38;5;51mFalse (B)[0m       [2m│[0m
+[2m│[0m     [1mbest[0m  [38;5;214m'ACME Corp'[0m  vs  [38;5;51m'Acme Corp.'[0m                                      [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1mCausal chain [0m[2m(newest → oldest)[0m                                               [2m│[0m
+[2m│[0m   [2mdedupe.py:41[0m  [1mbest[0m  [38;5;214m'ACME Corp'[0m  vs  [38;5;51m'Acme Corp.'[0m                          [2m│[0m
+[2m│[0m   [2mdedupe.py:36[0m  best = next(iter(candidates))                                [2m│[0m
+[2m│[0m   ⟶ [1;31mORIGIN:[0m set iteration order (string hash randomization)[2m  (dedupe.py:36)[0m  [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1mAlso[0m[2m  1 more independent difference[0m                                          [2m│[0m
+[2m│[0m   [1mVALUE[0m  report.py:90  `stamp` '14:12:03' vs '14:12:09'                      [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m Rejoins at report.py:77 after 7 divergent steps. 1 more divergence region.   [2m│[0m
+[2m│[0m [1mOutput differs[0m at stdout line 9, col 14                                      [2m│[0m
+[2m│[0m   [1;38;5;214mA[0m[2m │ [0m9. vendor:   A[7;38;5;214mCME[0m Corp                                                 [2m│[0m
+[2m│[0m   [1;38;5;51mB[0m[2m │ [0m9. vendor:   A[7;38;5;51mcme[0m Corp[7;38;5;51m.␠[0m                                               [2m│[0m
+[2m│[0m [2m  1 more stdout line differs (2)[0m                                             [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1;38;5;214mA[0m[2m,[0m[1;38;5;51mB[0m ══════════════════[1;31m╦[0m[38;5;214m━━[0m[1;38;5;214m A [0m[38;5;214m━━━[0m╗═════════════════╦[38;5;214m━━━━━━━━[0m[1;38;5;214m A [0m[38;5;214m━━━━━━━━[0m[38;5;214m exit 0[0m [2m│[0m
+[2m│[0m                       [1;31m╚[0m[38;5;51m──[0m[1;38;5;51m B [0m[38;5;51m───[0m╝                 ╚[38;5;51m────────[0m[1;38;5;51m B [0m[38;5;51m────────[0m[38;5;51m exit 1[0m [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [2m  5 divergences (2 VALUE, 1 CONTROL, 1 OUTPUT, 1 EXIT) · 99% aligned[0m         [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1mClaude[0m[2m (claude-opus-5-5, confidence high)[0m                                    [2m│[0m
+[2m│[0m   pick_canonical keeps the first candidate it sees, and the candidates come  [2m│[0m
+[2m│[0m   from a set, so which spelling wins depends on PYTHONHASHSEED.              [2m│[0m
+[2m│[0m   [1mHypothesis: [0mIteration order of `candidates` differs between seeds.         [2m│[0m
+[2m│[0m   [1mFix: [0mIterate over sorted(candidates) or prefer the longest name            [2m│[0m
+[2m│[0m   explicitly.                                                                [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1mReproduce fail:  [0mPYTHONHASHSEED=3117 python run_report.py                    [2m│[0m
+[2m│[0m [1mReport: [0m.forkpoint/2026-12-17_1412_flaky/report.html[2m (opened in browser)[0m     [2m│[0m
+[2m╰──────────────────────────────────────────────────────────────────────────────╯[0m

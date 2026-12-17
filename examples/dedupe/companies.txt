@@ -1,0 +1,31 @@
+# CRM export 2026-12-16 (account;company;city) -- hand-entered by sales
+C-1001;Globex Corporation;Springfield
+C-1002;Initech;Austin
+C-1003;Umbrella Pharmaceuticals;Raccoon City
+C-1004;Hooli;Palo Alto
+C-1005;Globex;Springfield
+C-1006;Initech;Dallas
+C-1007;Stark Industries;New York
+C-1008;Wayne Enterprises;Gotham
+C-1009;ACME Corp;Phoenix
+C-1010;Wonka Industries;Chicago
+C-1011;Hooli Inc.;Palo Alto
+C-1012;Cyberdyne Systems;Sunnyvale
+C-1013;Soylent Co;Seattle
+C-1014;Acme Corp;Tucson
+C-1015;Tyrell Corporation;Los Angeles
+C-1016;Globex corp;Shelbyville
+C-1017;Wayne Enterprises;Metropolis
+C-1018;Massive Dynamic;Boston
+C-1019;Oscorp;New York
+C-1020;Vandelay Industries;New York
+C-1021;Umbrella Pharmaceuticals Ltd;London
+C-1022;Initech LLC;Austin
+C-1023;Cyberdyne Systems;Sunnyvale
+C-1024;Acme;Phoenix
+C-1025;Stark Industries;Malibu
+C-1026;Pied Piper;Palo Alto
+C-1027;Soylent Co;Portland
+C-1028;Wonka Industries;Chicago
+C-1029;Gringotts;London
+C-1030;Oscorp;Newark

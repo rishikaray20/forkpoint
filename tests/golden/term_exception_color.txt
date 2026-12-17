@@ -1,0 +1,19 @@
+[2m╭─[0m[1m forkpoint[0m[2m · run [0m[2m────────────────────────────────────────────────────────────╮[0m
+[2m│[0m [1;38;5;214mRun A[0m  [1mPASS[0m  exit 0   41 steps   [2mpython calc.py 2[0m                            [2m│[0m
+[2m│[0m [1;38;5;51mRun B[0m  [1;31mFAIL[0m  exit 1   33 steps   [2mpython calc.py 0[0m                            [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m Runs agree for 29 steps, then [1;31mFORK[0m                                           [2m│[0m
+[2m│[0m   [1mcalc.py:15[0m  in compute()                                                   [2m│[0m
+[2m│[0m   [1;31mEXCEPTION[0m  [38;5;51mB raises [0m[1;38;5;51mZeroDivisionError: division by zero[0m                    [2m│[0m
+[2m│[0m     [2munwinds 3 frames, skipping 2 steps that A runs[0m                           [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m The runs never rejoin after the fork.                                        [2m│[0m
+[2m│[0m [2mOutput identical (stdout and stderr).[0m                                        [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1;38;5;214mA[0m[2m,[0m[1;38;5;51mB[0m ═══════════════════════════════[1;31m╦[0m[38;5;214m━━━━━━━━━━━━━━━[0m[1;38;5;214m A [0m[38;5;214m━━━━━━━━━━━━━━━[0m[38;5;214m exit 0[0m [2m│[0m
+[2m│[0m                                    [1;31m╚[0m[38;5;51m───────────────[0m[1;38;5;51m B [0m[38;5;51m───────────────[0m[38;5;51m exit 1[0m [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [2m  2 divergences (1 EXCEPTION, 1 EXIT) · 73% of steps aligned[0m                 [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1mReport: [0m.forkpoint/2026-12-17_1412_flaky/report.html[2m (opened in browser)[0m     [2m│[0m
+[2m╰──────────────────────────────────────────────────────────────────────────────╯[0m

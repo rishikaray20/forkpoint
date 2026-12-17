@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forkpoint"
+version = "1.0.0"
+description = "Differential debugger for Python: finds the exact statement where two runs stopped agreeing, and the value that caused it."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+    "debugger", "differential debugging", "flaky tests", "regression", "tracing",
+    "sys.monitoring", "causal analysis", "nondeterminism", "diff",
+]
+dependencies = []
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.optional-dependencies]
+explain = ["anthropic"]
+
+[project.scripts]
+forkpoint = "forkpoint.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["forkpoint*"]
+
+[tool.setuptools.package-data]
+"forkpoint.record" = ["boot/sitecustomize.py"]
+"forkpoint.report" = ["viewer/*.html", "viewer/*.css", "viewer/*.js"]
+
+# The bundled examples used by `forkpoint demo` (a source checkout / editable
+# install finds them next to the package; a wheel installs them here).
+[tool.setuptools.data-files]
+"share/forkpoint/examples" = ["examples/README.md"]
+"share/forkpoint/examples/dedupe" = [
+    "examples/dedupe/README.md", "examples/dedupe/run_report.py", "examples/dedupe/dedupe.py",
+    "examples/dedupe/report.py", "examples/dedupe/companies.txt", "examples/dedupe/billing_customers.txt",
+]
+"share/forkpoint/examples/race_cache" = ["examples/race_cache/README.md", "examples/race_cache/race_cache.py"]
+"share/forkpoint/examples/invoice" = [
+    "examples/invoice/README.md", "examples/invoice/invoice.py", "examples/invoice/rates.py",
+]
+"share/forkpoint/examples/invoice/data" = ["examples/invoice/data/ok.csv", "examples/invoice/data/bad.csv"]
+"share/forkpoint/examples/regression" = ["examples/regression/README.md", "examples/regression/make_repo.py"]

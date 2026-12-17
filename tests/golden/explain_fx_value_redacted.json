@@ -1,0 +1,255 @@
+{
+  "forkpoint_digest": 1,
+  "mode": "run",
+  "redacted": true,
+  "runs": {
+    "A": {
+      "label": "A",
+      "cmd": [
+        "python",
+        "fx_value.py",
+        "<arg>"
+      ],
+      "exit": 0,
+      "steps": 19,
+      "seed": "0",
+      "truncated": false,
+      "complete": true,
+      "timed_out": false,
+      "env": {
+        "PYTHONHASHSEED": "0",
+        "FORKPOINT_RUN_INDEX": "1"
+      }
+    },
+    "B": {
+      "label": "B",
+      "cmd": [
+        "python",
+        "fx_value.py",
+        "<arg>"
+      ],
+      "exit": 0,
+      "steps": 19,
+      "seed": "0",
+      "truncated": false,
+      "complete": true,
+      "timed_out": false,
+      "env": {
+        "PYTHONHASHSEED": "0",
+        "FORKPOINT_RUN_INDEX": "2"
+      }
+    }
+  },
+  "verdict": "Runs agree for 9 steps, then `variant` differs; later `line` differs at fx_value.py:28 in load_rate(): <str len=9> (A) vs <str len=9> (B).",
+  "narrative": [
+    "`line` is <str len=9> (A) vs <str len=9> (B) at fx_value.py:28. Origin (fx_value.py:28, `fh.readline() returned <str>`): file input rate.cfg.",
+    "Output differs at stdout line 2 col 8: <str> (A) vs <str> (B).",
+    "Both runs exit with code 0.",
+    "6 divergences in total (5 VALUE, 1 OUTPUT), 4 of them downstream of an earlier difference."
+  ],
+  "counts": {
+    "VALUE": 5,
+    "OUTPUT": 1
+  },
+  "identical_prefix": 9,
+  "match_ratio": 1.0,
+  "warnings": [],
+  "fork": {
+    "id": 1,
+    "kind": "VALUE",
+    "side": "both",
+    "a": {
+      "seq": 12,
+      "file": "fx_value.py",
+      "line": 28,
+      "qual": "load_rate",
+      "ei": "main>main@43#1>load_rate@37#1"
+    },
+    "b": {
+      "seq": 12,
+      "file": "fx_value.py",
+      "line": 28,
+      "qual": "load_rate",
+      "ei": "main>main@43#1>load_rate@37#1"
+    },
+    "group": "fx_value.py:28",
+    "vars": [
+      {
+        "name": "line",
+        "a": "<str len=9>",
+        "b": "<str len=9>"
+      }
+    ],
+    "downstream": false,
+    "detail": {
+      "where": "delta"
+    },
+    "note": "read from <str>"
+  },
+  "chain": [
+    {
+      "side": "both",
+      "seq": {
+        "a": 12,
+        "b": 12
+      },
+      "file": "fx_value.py",
+      "line": 28,
+      "var": "line",
+      "a": "<str len=9>",
+      "b": "<str len=9>",
+      "edge": "data",
+      "note": "fh.readline() returned <str>"
+    }
+  ],
+  "chain_truncated": false,
+  "origin": {
+    "origin": "INPUT",
+    "label": "file input rate.cfg",
+    "file": "fx_value.py",
+    "line": 28,
+    "side": "both",
+    "seq": {
+      "a": 12,
+      "b": 12
+    },
+    "detail": {
+      "source": "rate.cfg",
+      "source_line": 1
+    }
+  },
+  "output_fork": {
+    "stream": "stdout",
+    "line": 2,
+    "col": 8,
+    "a_seq": 18,
+    "b_seq": 18,
+    "a_text": "<str len=10>",
+    "b_text": "<str len=10>"
+  },
+  "other_divergences": [
+    {
+      "id": 0,
+      "kind": "VALUE",
+      "side": "both",
+      "a": {
+        "seq": 3,
+        "file": "fx_value.py",
+        "line": 34,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "b": {
+        "seq": 3,
+        "file": "fx_value.py",
+        "line": 34,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "group": "fx_value.py:34",
+      "vars": [
+        "variant"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "VALUE",
+      "side": "both",
+      "a": {
+        "seq": 13,
+        "file": "fx_value.py",
+        "line": 29,
+        "qual": "load_rate",
+        "ei": "main>main@43#1>load_rate@37#1"
+      },
+      "b": {
+        "seq": 13,
+        "file": "fx_value.py",
+        "line": 29,
+        "qual": "load_rate",
+        "ei": "main>main@43#1>load_rate@37#1"
+      },
+      "group": "fx_value.py:29",
+      "vars": [
+        "rate"
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "VALUE",
+      "side": "both",
+      "a": {
+        "seq": 16,
+        "file": "fx_value.py",
+        "line": 38,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "b": {
+        "seq": 16,
+        "file": "fx_value.py",
+        "line": 38,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "group": "fx_value.py:38",
+      "vars": [
+        "cfg"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "OUTPUT",
+      "side": "both",
+      "a": {
+        "seq": 18,
+        "file": "fx_value.py",
+        "line": 40,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "b": {
+        "seq": 18,
+        "file": "fx_value.py",
+        "line": 40,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "group": "fx_value.py:40",
+      "vars": []
+    },
+    {
+      "id": 5,
+      "kind": "VALUE",
+      "side": "both",
+      "a": {
+        "seq": 17,
+        "file": "fx_value.py",
+        "line": 38,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "b": {
+        "seq": 17,
+        "file": "fx_value.py",
+        "line": 38,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "group": "fx_value.py:38",
+      "vars": [
+        "tax"
+      ]
+    }
+  ],
+  "more_divergences": 0,
+  "sources": [
+    {
+      "file": "fx_value.py",
+      "rev": "both",
+      "first": 16,
+      "last": 40,
+      "text": "  16 | # <comment>\n  17 | # <comment>\n  18 | # <comment>\n  19 | # <comment>\n  20 | import os\n  21 | import sys\n  22 | \n  23 | HERE = os.path.dirname(os.path.abspath(__file__))\n  24 | \n  25 | \n  26 | def load_rate(path):\n  27 |     with open(path, encoding=\"<str>\") as fh:  # <comment>\n>>28 |         line = fh.readline()  # <comment>\n  29 |     rate = float(line.split(\"<str>\")[1])  # <comment>\n  30 |     return rate\n  31 | \n  32 | \n  33 | def main():\n  34 |     variant = sys.argv[1]  # <comment>\n  35 |     os.chdir(os.path.join(HERE, \"<str>\" + variant))  # <comment>\n  36 |     price = 100.0\n  37 |     rate = load_rate(\"<str>\")  # <comment>\n  38 |     tax = round(price * rate, 2)  # <comment>\n  39 |     print(\"<str>\", price)\n  40 |     print(\"<str>\", tax)  # <comment>"
+    }
+  ]
+}

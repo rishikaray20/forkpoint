@@ -1,0 +1,10 @@
+[2m╭─[0m[1m forkpoint[0m[2m · run [0m[2m────────────────────────────────────────────────────────────╮[0m
+[2m│[0m [1;38;5;214mRun A[0m  [1mPASS[0m  exit 0   1,234 steps   [2mpython noise.py[0m                          [2m│[0m
+[2m│[0m [1;38;5;51mRun B[0m  [1mPASS[0m  exit 0   1,234 steps   [2mpython noise.py[0m                          [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1mNo divergence[0m: both runs executed the same 1,234 steps with equal values.    [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1;38;5;214mA[0m[2m,[0m[1;38;5;51mB[0m ═════════════════════════════════════════════════════════════════ exit 0 [2m│[0m
+[2m│[0m                                                                              [2m│[0m
+[2m│[0m [1mReport: [0m.forkpoint/2026-12-17_1412_flaky/report.html[2m (opened in browser)[0m     [2m│[0m
+[2m╰──────────────────────────────────────────────────────────────────────────────╯[0m

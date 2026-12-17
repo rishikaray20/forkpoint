@@ -1,0 +1,10 @@
++- forkpoint - run ------------------------------------------------------------+
+| Run A  PASS  exit 0   1,234 steps   python noise.py                          |
+| Run B  PASS  exit 0   1,234 steps   python noise.py                          |
+|                                                                              |
+| No divergence: both runs executed the same 1,234 steps with equal values.    |
+|                                                                              |
+| A,B ================================================================= exit 0 |
+|                                                                              |
+| Report: .forkpoint/2026-12-17_1412_flaky/report.html (opened in browser)     |
++------------------------------------------------------------------------------+

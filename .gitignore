@@ -1,0 +1,12 @@
+# forkpoint reports and traces
+.forkpoint/
+*.fptrace*
+
+# Python build and cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/

@@ -1,0 +1,40 @@
++- forkpoint - flaky ----------------------------------------------------------+
+| Run A  #4   PASS  exit 0   seed 1187   41,233 steps   python run_report.py   |
+| Run B  #13  FAIL  exit 1   seed 3117   41,240 steps   python run_report.py   |
+|                                                                              |
+| Runs agree for 18,204 steps, then FORK                                       |
+|   dedupe.py:41  in pick_canonical()  - loop @38, iteration 3                 |
+|   CONTROL  A -> line 42 (then)    B -> line 44 (else)                        |
+|   because  `name.lower() == best.lower()` was  True (A)  vs  False (B)       |
+|     best  'ACME Corp'  vs  'Acme Corp.'                                      |
+|                                                                              |
+| Causal chain (newest -> oldest)                                              |
+|   dedupe.py:41  best  'ACME Corp'  vs  'Acme Corp.'                          |
+|   dedupe.py:36  best = next(iter(candidates))                                |
+|   => ORIGIN: set iteration order (string hash randomization)  (dedupe.py:36) |
+|                                                                              |
+| Also  1 more independent difference                                          |
+|   VALUE  report.py:90  `stamp` '14:12:03' vs '14:12:09'                      |
+|                                                                              |
+| Rejoins at report.py:77 after 7 divergent steps. 1 more divergence region.   |
+| Output differs at stdout line 9, col 14                                      |
+|   A | 9. vendor:   ACME Corp                                                 |
+|   B | 9. vendor:   Acme Corp._                                               |
+|                    ^                                                         |
+|   1 more stdout line differs (2)                                             |
+|                                                                              |
+| A,B ==================+-- A ---+=================+-------- A -------- exit 0 |
+|                       \-- B ---/                 \-------- B -------- exit 1 |
+|                                                                              |
+|   5 divergences (2 VALUE, 1 CONTROL, 1 OUTPUT, 1 EXIT) - 99% aligned         |
+|                                                                              |
+| Claude (claude-opus-5-5, confidence high)                                    |
+|   pick_canonical keeps the first candidate it sees, and the candidates come  |
+|   from a set, so which spelling wins depends on PYTHONHASHSEED.              |
+|   Hypothesis: Iteration order of `candidates` differs between seeds.         |
+|   Fix: Iterate over sorted(candidates) or prefer the longest name            |
+|   explicitly.                                                                |
+|                                                                              |
+| Reproduce fail:  PYTHONHASHSEED=3117 python run_report.py                    |
+| Report: .forkpoint/2026-12-17_1412_flaky/report.html (opened in browser)     |
++------------------------------------------------------------------------------+

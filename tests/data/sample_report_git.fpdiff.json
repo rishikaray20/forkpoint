@@ -1,0 +1,2778 @@
+{
+ "fp": 1,
+ "tool": {
+  "name": "forkpoint",
+  "version": "1.0.0"
+ },
+ "mode": "git",
+ "created": "2026-12-17T14:12:00+00:00",
+ "runs": {
+  "A": {
+   "cmd": [
+    "python",
+    "shop.py",
+    "data/invoices.csv"
+   ],
+   "original_cmd": null,
+   "exit": 0,
+   "steps": 54,
+   "seed": "0",
+   "label": "HEAD~1",
+   "git": {
+    "rev": "HEAD~1",
+    "sha": "3f9c2e1a7b4d",
+    "worktree": "C:/Temp/fp-wt-a"
+   },
+   "cwd": "C:/work/shop",
+   "root": "C:/work/shop",
+   "process": 0,
+   "processes": [
+    {
+     "ordinal": 0,
+     "pid": 4242,
+     "argv": [
+      "shop.py",
+      "data/invoices.csv"
+     ]
+    }
+   ],
+   "truncated": false,
+   "complete": true,
+   "timed_out": false,
+   "duration_ms": 118,
+   "trace": null,
+   "env": {
+    "PYTHONHASHSEED": "0",
+    "FORKPOINT_RUN_INDEX": "1"
+   }
+  },
+  "B": {
+   "cmd": [
+    "python",
+    "shop.py",
+    "data/invoices.csv"
+   ],
+   "original_cmd": null,
+   "exit": 0,
+   "steps": 54,
+   "seed": "0",
+   "label": "HEAD",
+   "git": {
+    "rev": "HEAD",
+    "sha": "a71d0c95e2f8",
+    "worktree": "C:/Temp/fp-wt-b"
+   },
+   "cwd": "C:/work/shop",
+   "root": "C:/work/shop",
+   "process": 0,
+   "processes": [
+    {
+     "ordinal": 0,
+     "pid": 4243,
+     "argv": [
+      "shop.py",
+      "data/invoices.csv"
+     ]
+    }
+   ],
+   "truncated": false,
+   "complete": true,
+   "timed_out": false,
+   "duration_ms": 124,
+   "trace": null,
+   "env": {
+    "PYTHONHASHSEED": "0",
+    "FORKPOINT_RUN_INDEX": "2"
+   }
+  }
+ },
+ "files": {
+  "shop.py": {
+   "A": "\"\"\"Invoice totals for a list of customers (forkpoint sample program).\"\"\"\nimport sys\n\nEU_RATE = 0.20\n\n\ndef load(path):\n    with open(path, encoding=\"utf-8\") as fh:\n        return [line.rstrip(\"\\n\").split(\";\") for line in fh]\n\n\ndef rate_for(region):\n    if region == \"EU\":\n        return EU_RATE\n    return 0.0\n\n\ndef parse_amount(text):\n    return float(text)\n\n\ndef total(rows):\n    out = 0.0\n    for name, region, amount in rows:\n        try:\n            net = parse_amount(amount)\n        except ValueError as e:\n            print(f\"skip {name}: {e}\", file=sys.stderr)\n            continue\n        out += net * (1 + rate_for(region))\n    return round(out, 2)\n\n\ndef main():\n    rows = load(sys.argv[1])\n    t = total(rows)\n    print(\"customers:\", len(rows))\n    print(\"total:\", t)\n\n\nmain()\n",
+   "B": "\"\"\"Invoice totals for a list of customers (forkpoint sample program).\"\"\"\nimport sys\n\nEU_RATE = 0.20\n# Regions come from a hand-edited spreadsheet export,\n# so compare them leniently.\n\n\ndef load(path):\n    with open(path, encoding=\"utf-8\") as fh:\n        return [line.rstrip(\"\\n\").split(\";\") for line in fh]\n\n\ndef rate_for(region):\n    if region.strip() == \"EU\":\n        return EU_RATE\n    return 0.0\n\n\ndef parse_amount(text):\n    return float(text)\n\n\ndef total(rows):\n    out = 0.0\n    for name, region, amount in rows:\n        try:\n            net = parse_amount(amount)\n        except ValueError as e:\n            print(f\"skip {name}: {e}\", file=sys.stderr)\n            continue\n        out += net * (1 + rate_for(region))\n    return round(out, 2)\n\n\ndef main():\n    rows = load(sys.argv[1])\n    t = total(rows)\n    print(\"customers:\", len(rows))\n    print(\"total:\", t)\n\n\nmain()\n"
+  }
+ },
+ "codes": {
+  "A": {
+   "1": {
+    "file": "shop.py",
+    "qual": "<module>",
+    "first": 1,
+    "last": 41
+   },
+   "2": {
+    "file": "shop.py",
+    "qual": "main",
+    "first": 34,
+    "last": 38
+   },
+   "3": {
+    "file": "shop.py",
+    "qual": "load",
+    "first": 7,
+    "last": 9
+   },
+   "4": {
+    "file": "shop.py",
+    "qual": "total",
+    "first": 22,
+    "last": 31
+   },
+   "5": {
+    "file": "shop.py",
+    "qual": "parse_amount",
+    "first": 18,
+    "last": 19
+   },
+   "6": {
+    "file": "shop.py",
+    "qual": "rate_for",
+    "first": 12,
+    "last": 15
+   }
+  },
+  "B": {
+   "1": {
+    "file": "shop.py",
+    "qual": "<module>",
+    "first": 1,
+    "last": 43
+   },
+   "2": {
+    "file": "shop.py",
+    "qual": "main",
+    "first": 36,
+    "last": 40
+   },
+   "3": {
+    "file": "shop.py",
+    "qual": "load",
+    "first": 9,
+    "last": 11
+   },
+   "4": {
+    "file": "shop.py",
+    "qual": "total",
+    "first": 24,
+    "last": 33
+   },
+   "5": {
+    "file": "shop.py",
+    "qual": "parse_amount",
+    "first": 20,
+    "last": 21
+   },
+   "6": {
+    "file": "shop.py",
+    "qual": "rate_for",
+    "first": 14,
+    "last": 17
+   }
+  }
+ },
+ "summary": {
+  "identical_prefix": 40,
+  "fork": {
+   "id": 0,
+   "kind": "CONTROL",
+   "group": "shop.py:13",
+   "side": "both",
+   "a": {
+    "seq": 51,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 15,
+    "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+    "qual": "rate_for"
+   },
+   "b": {
+    "seq": 51,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 16,
+    "ei": "main>main@43#1>total@38#1>rate_for@32#3",
+    "qual": "rate_for"
+   }
+  },
+  "root": {
+   "origin": "CODE",
+   "label": "changed source code",
+   "file": "shop.py",
+   "line": 13,
+   "side": "both",
+   "seq": {
+    "a": 50,
+    "b": 50
+   },
+   "detail": {
+    "a_text": "if region == \"EU\":",
+    "b_text": "if region.strip() == \"EU\":"
+   },
+   "b_line": 15
+  },
+  "output_fork": {
+   "stream": "stdout",
+   "line": 2,
+   "col": 8,
+   "offset_a": 20,
+   "offset_b": 20,
+   "a_seq": 82,
+   "b_seq": 82,
+   "a_text": "total: 299.5",
+   "b_text": "total: 308.6"
+  },
+  "verdict": "Runs agree for 40 steps, then HEAD takes a different branch at shop.py:13 (HEAD: line 15) in rate_for(): the condition was edited.",
+  "narrative": [
+   "B took the `then` branch at shop.py:15 because the line changed: `if region == \"EU\":` became `if region.strip() == \"EU\":`.",
+   "Output differs at stdout line 2 col 8."
+  ],
+  "counts": {
+   "VALUE": 2,
+   "CONTROL": 1,
+   "OUTPUT": 1
+  },
+  "match_ratio": 0.981481,
+  "matched_steps": 53,
+  "regions": 1,
+  "warnings": []
+ },
+ "divergences": [
+  {
+   "id": 0,
+   "kind": "CONTROL",
+   "side": "both",
+   "a": {
+    "seq": 51,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 15,
+    "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+    "qual": "rate_for"
+   },
+   "b": {
+    "seq": 51,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 16,
+    "ei": "main>main@43#1>total@38#1>rate_for@32#3",
+    "qual": "rate_for"
+   },
+   "vars": [],
+   "region": 0,
+   "group": "shop.py:13",
+   "downstream": false,
+   "detail": {
+    "branch_line": 13,
+    "branch_seq": {
+     "a": 50,
+     "b": 50
+    },
+    "a_lines": [
+     15
+    ],
+    "b_lines": [
+     16
+    ],
+    "na": 1,
+    "nb": 1,
+    "test": "region == \"EU\"",
+    "taken": {
+     "a": "after",
+     "b": "then"
+    },
+    "cond": {
+     "a": null,
+     "b": true
+    },
+    "at_start": false
+   },
+   "note": "the condition changed between revisions"
+  },
+  {
+   "id": 1,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 52,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 15,
+    "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+    "qual": "rate_for"
+   },
+   "b": {
+    "seq": 52,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 16,
+    "ei": "main>main@43#1>total@38#1>rate_for@32#3",
+    "qual": "rate_for"
+   },
+   "vars": [
+    {
+     "name": "<return>",
+     "a": "0.0",
+     "b": "0.2",
+     "downstream": true
+    }
+   ],
+   "region": 0,
+   "group": "shop.py:15",
+   "downstream": true,
+   "detail": {
+    "where": "return"
+   },
+   "note": ""
+  },
+  {
+   "id": 2,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 48,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 30,
+    "ei": "main>main@41#1>total@36#1[24:3]",
+    "qual": "total"
+   },
+   "b": {
+    "seq": 48,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 32,
+    "ei": "main>main@43#1>total@38#1[26:3]",
+    "qual": "total"
+   },
+   "vars": [
+    {
+     "name": "out",
+     "a": "269.5",
+     "b": "278.6"
+    }
+   ],
+   "region": 0,
+   "group": "shop.py:30",
+   "downstream": false,
+   "detail": {
+    "where": "delta"
+   },
+   "note": ""
+  },
+  {
+   "id": 3,
+   "kind": "OUTPUT",
+   "side": "both",
+   "a": {
+    "seq": 82,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 38,
+    "ei": "main>main@41#1",
+    "qual": "main"
+   },
+   "b": {
+    "seq": 82,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 40,
+    "ei": "main>main@43#1",
+    "qual": "main"
+   },
+   "vars": [],
+   "region": 0,
+   "group": "shop.py:38",
+   "downstream": false,
+   "detail": {
+    "stream": "stdout",
+    "line": 2,
+    "col": 8,
+    "a_text": "total: 299.5",
+    "b_text": "total: 308.6"
+   },
+   "note": ""
+  }
+ ],
+ "regions": [
+  {
+   "id": 0,
+   "a": [
+    51,
+    52
+   ],
+   "b": [
+    51,
+    52
+   ],
+   "fork": 0,
+   "fork_line": 13,
+   "file": "shop.py",
+   "rejoin": {
+    "a": 53,
+    "b": 53,
+    "line": 24,
+    "file": "shop.py",
+    "b_line": 26
+   },
+   "divergences": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "b_line": 15
+  }
+ ],
+ "chains": {
+  "fork": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 50,
+     "b": 50
+    },
+    "file": "shop.py",
+    "line": 13,
+    "var": "region",
+    "a": "'EU '",
+    "b": "'EU '",
+    "edge": "control",
+    "note": "if region == \"EU\":",
+    "b_line": 15
+   },
+   {
+    "origin": "CODE",
+    "label": "changed source code",
+    "file": "shop.py",
+    "line": 13,
+    "side": "both",
+    "seq": {
+     "a": 50,
+     "b": 50
+    },
+    "detail": {
+     "a_text": "if region == \"EU\":",
+     "b_text": "if region.strip() == \"EU\":"
+    },
+    "b_line": 15
+   }
+  ],
+  "out:a:82": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 82,
+     "b": 82
+    },
+    "file": "shop.py",
+    "line": 38,
+    "var": "t",
+    "a": "299.5",
+    "b": "308.6",
+    "edge": "data",
+    "note": "print(\"total:\", t)",
+    "b_line": 40
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 48,
+     "b": 48
+    },
+    "file": "shop.py",
+    "line": 30,
+    "var": "out",
+    "a": "269.5",
+    "b": "278.6",
+    "edge": "data",
+    "note": "out += net * (1 + rate_for(region))",
+    "b_line": 32
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 52,
+     "b": 52
+    },
+    "file": "shop.py",
+    "line": 15,
+    "var": null,
+    "a": null,
+    "b": null,
+    "edge": "return",
+    "note": "return 0.0",
+    "b_line": 16
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 50,
+     "b": 50
+    },
+    "file": "shop.py",
+    "line": 13,
+    "var": "region",
+    "a": "'EU '",
+    "b": "'EU '",
+    "edge": "control",
+    "note": "if region == \"EU\":",
+    "b_line": 15
+   },
+   {
+    "origin": "CODE",
+    "label": "changed source code",
+    "file": "shop.py",
+    "line": 13,
+    "side": "both",
+    "seq": {
+     "a": 50,
+     "b": 50
+    },
+    "detail": {
+     "a_text": "if region == \"EU\":",
+     "b_text": "if region.strip() == \"EU\":"
+    },
+    "b_line": 15
+   }
+  ],
+  "out:b:82": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 82,
+     "b": 82
+    },
+    "file": "shop.py",
+    "line": 38,
+    "var": "t",
+    "a": "299.5",
+    "b": "308.6",
+    "edge": "data",
+    "note": "print(\"total:\", t)",
+    "b_line": 40
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 48,
+     "b": 48
+    },
+    "file": "shop.py",
+    "line": 30,
+    "var": "out",
+    "a": "269.5",
+    "b": "278.6",
+    "edge": "data",
+    "note": "out += net * (1 + rate_for(region))",
+    "b_line": 32
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 52,
+     "b": 52
+    },
+    "file": "shop.py",
+    "line": 15,
+    "var": null,
+    "a": null,
+    "b": null,
+    "edge": "return",
+    "note": "return 0.0",
+    "b_line": 16
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 50,
+     "b": 50
+    },
+    "file": "shop.py",
+    "line": 13,
+    "var": "region",
+    "a": "'EU '",
+    "b": "'EU '",
+    "edge": "control",
+    "note": "if region == \"EU\":",
+    "b_line": 15
+   },
+   {
+    "origin": "CODE",
+    "label": "changed source code",
+    "file": "shop.py",
+    "line": 13,
+    "side": "both",
+    "seq": {
+     "a": 50,
+     "b": 50
+    },
+    "detail": {
+     "a_text": "if region == \"EU\":",
+     "b_text": "if region.strip() == \"EU\":"
+    },
+    "b_line": 15
+   }
+  ]
+ },
+ "timeline": {
+  "segments": [
+   {
+    "t": "same",
+    "n": 35,
+    "a": [
+     1,
+     50
+    ],
+    "b": [
+     1,
+     50
+    ],
+    "label": "main"
+   },
+   {
+    "t": "fork",
+    "region": 0,
+    "na": 1,
+    "nb": 1,
+    "a": [
+     51,
+     51
+    ],
+    "b": [
+     51,
+     51
+    ],
+    "label": "shop.py:13"
+   },
+   {
+    "t": "same",
+    "n": 18,
+    "a": [
+     53,
+     82
+    ],
+    "b": [
+     53,
+     82
+    ],
+    "label": "main>main@41#1"
+   }
+  ],
+  "stations": [
+   {
+    "t": "call",
+    "a": 0,
+    "b": 0,
+    "label": "main",
+    "div": null
+   },
+   {
+    "t": "call",
+    "a": 10,
+    "b": 10,
+    "label": "main",
+    "div": null
+   },
+   {
+    "t": "div",
+    "a": 48,
+    "b": 48,
+    "label": "VALUE shop.py:30",
+    "div": 2
+   },
+   {
+    "t": "fork",
+    "a": 51,
+    "b": 51,
+    "label": "CONTROL shop.py:13",
+    "div": 0
+   },
+   {
+    "t": "out",
+    "a": 63,
+    "b": 63,
+    "label": "skip Umbrella: could no…",
+    "div": null
+   },
+   {
+    "t": "out",
+    "a": 80,
+    "b": 80,
+    "label": "customers: 5",
+    "div": null
+   },
+   {
+    "t": "div",
+    "a": 82,
+    "b": 82,
+    "label": "OUTPUT shop.py:38",
+    "div": 3
+   },
+   {
+    "t": "out",
+    "a": 82,
+    "b": 82,
+    "label": "total: 299.5",
+    "div": null
+   },
+   {
+    "t": "exit",
+    "a": 82,
+    "b": 82,
+    "label": "exit 0",
+    "div": null
+   }
+  ],
+  "windows": [
+   {
+    "from": {
+     "a": 1,
+     "b": 1
+    },
+    "to": {
+     "a": 82,
+     "b": 82
+    },
+    "steps": {
+     "a": [
+      [
+       1,
+       1,
+       1,
+       {}
+      ],
+      [
+       2,
+       1,
+       2,
+       {
+        "sys": [
+         "<module 'sys' (built-in)>",
+         "7b63b10916e5",
+         "module"
+        ]
+       }
+      ],
+      [
+       3,
+       1,
+       4,
+       {
+        "EU_RATE": "0.2"
+       }
+      ],
+      [
+       4,
+       1,
+       7,
+       {
+        "load": [
+         "<function load at 0x…>",
+         "4ef35e083d9f",
+         "function"
+        ]
+       }
+      ],
+      [
+       5,
+       1,
+       12,
+       {
+        "rate_for": [
+         "<function rate_for at 0x…>",
+         "d1357f07abac",
+         "function"
+        ]
+       }
+      ],
+      [
+       6,
+       1,
+       18,
+       {
+        "parse_amount": [
+         "<function parse_amount at 0x…>",
+         "9920cef152de",
+         "function"
+        ]
+       }
+      ],
+      [
+       7,
+       1,
+       22,
+       {
+        "total": [
+         "<function total at 0x…>",
+         "13d5fdca7559",
+         "function"
+        ]
+       }
+      ],
+      [
+       8,
+       1,
+       34,
+       {
+        "main": [
+         "<function main at 0x…>",
+         "591c2c156deb",
+         "function"
+        ]
+       }
+      ],
+      [
+       9,
+       1,
+       41,
+       {},
+       [
+        [
+         "R",
+         "None"
+        ]
+       ]
+      ],
+      [
+       11,
+       2,
+       35,
+       {
+        "rows": [
+         "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+         "3f5fac239c43",
+         "list"
+        ]
+       }
+      ],
+      [
+       13,
+       3,
+       8,
+       {
+        "fh": [
+         "<_io.TextIOWrapper name='data/invoices.csv' mode='r' encoding='utf-8'>",
+         "2c005a0a08f0",
+         "TextIOWrapper"
+        ]
+       }
+      ],
+      [
+       14,
+       3,
+       9,
+       {}
+      ],
+      [
+       15,
+       3,
+       8,
+       {},
+       [
+        [
+         "R",
+         [
+          "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+          "3f5fac239c43",
+          "list"
+         ]
+        ]
+       ]
+      ],
+      [
+       17,
+       2,
+       36,
+       {
+        "t": "299.5"
+       }
+      ],
+      [
+       19,
+       4,
+       23,
+       {
+        "out": "0.0"
+       }
+      ],
+      [
+       20,
+       4,
+       24,
+       {
+        "name": "'Acme'",
+        "region": "'EU'",
+        "amount": "'120.00'"
+       }
+      ],
+      [
+       21,
+       4,
+       25,
+       {}
+      ],
+      [
+       22,
+       4,
+       26,
+       {
+        "net": "120.0"
+       }
+      ],
+      [
+       24,
+       5,
+       19,
+       {},
+       [
+        [
+         "R",
+         "120.0"
+        ]
+       ]
+      ],
+      [
+       26,
+       4,
+       30,
+       {
+        "out": "144.0"
+       }
+      ],
+      [
+       28,
+       6,
+       13,
+       {}
+      ],
+      [
+       29,
+       6,
+       14,
+       {},
+       [
+        [
+         "R",
+         "0.2"
+        ]
+       ]
+      ],
+      [
+       31,
+       4,
+       24,
+       {
+        "name": "'Globex'",
+        "region": "'US'",
+        "amount": "'80.00'"
+       }
+      ],
+      [
+       32,
+       4,
+       25,
+       {}
+      ],
+      [
+       33,
+       4,
+       26,
+       {
+        "net": "80.0"
+       }
+      ],
+      [
+       35,
+       7,
+       19,
+       {},
+       [
+        [
+         "R",
+         "80.0"
+        ]
+       ]
+      ],
+      [
+       37,
+       4,
+       30,
+       {
+        "out": "224.0"
+       }
+      ],
+      [
+       39,
+       8,
+       13,
+       {}
+      ],
+      [
+       40,
+       8,
+       15,
+       {},
+       [
+        [
+         "R",
+         "0.0"
+        ]
+       ]
+      ],
+      [
+       42,
+       4,
+       24,
+       {
+        "name": "'Initech'",
+        "region": "'EU '",
+        "amount": "'45.50'"
+       }
+      ],
+      [
+       43,
+       4,
+       25,
+       {}
+      ],
+      [
+       44,
+       4,
+       26,
+       {
+        "net": "45.5"
+       }
+      ],
+      [
+       46,
+       9,
+       19,
+       {},
+       [
+        [
+         "R",
+         "45.5"
+        ]
+       ]
+      ],
+      [
+       48,
+       4,
+       30,
+       {
+        "out": "269.5"
+       }
+      ],
+      [
+       50,
+       10,
+       13,
+       {}
+      ],
+      [
+       51,
+       10,
+       15,
+       {},
+       [
+        [
+         "R",
+         "0.0"
+        ]
+       ]
+      ],
+      [
+       53,
+       4,
+       24,
+       {
+        "name": "'Umbrella'",
+        "region": "'EU'",
+        "amount": "'n/a'"
+       }
+      ],
+      [
+       54,
+       4,
+       25,
+       {}
+      ],
+      [
+       55,
+       4,
+       26,
+       {},
+       [
+        [
+         "X",
+         "ValueError",
+         "could not convert string to float: 'n/a'"
+        ],
+        [
+         "H"
+        ]
+       ]
+      ],
+      [
+       57,
+       11,
+       19,
+       {},
+       [
+        [
+         "X",
+         "ValueError",
+         "could not convert string to float: 'n/a'"
+        ],
+        [
+         "U"
+        ]
+       ]
+      ],
+      [
+       62,
+       4,
+       27,
+       {
+        "e": [
+         "ValueError(\"could not convert string to float: 'n/a'\")",
+         "35fa45647a5b",
+         "ValueError"
+        ]
+       }
+      ],
+      [
+       63,
+       4,
+       28,
+       {},
+       [
+        [
+         "O",
+         "2",
+         "skip Umbrella: could not convert string to float: 'n/a'\n"
+        ]
+       ]
+      ],
+      [
+       65,
+       4,
+       29,
+       {
+        "e": null
+       }
+      ],
+      [
+       66,
+       4,
+       24,
+       {
+        "name": "'Hooli'",
+        "region": "'US'",
+        "amount": "'30.00'"
+       }
+      ],
+      [
+       67,
+       4,
+       25,
+       {}
+      ],
+      [
+       68,
+       4,
+       26,
+       {
+        "net": "30.0"
+       }
+      ],
+      [
+       70,
+       12,
+       19,
+       {},
+       [
+        [
+         "R",
+         "30.0"
+        ]
+       ]
+      ],
+      [
+       72,
+       4,
+       30,
+       {
+        "out": "299.5"
+       }
+      ],
+      [
+       74,
+       13,
+       13,
+       {}
+      ],
+      [
+       75,
+       13,
+       15,
+       {},
+       [
+        [
+         "R",
+         "0.0"
+        ]
+       ]
+      ],
+      [
+       77,
+       4,
+       24,
+       {}
+      ],
+      [
+       78,
+       4,
+       31,
+       {},
+       [
+        [
+         "R",
+         "299.5"
+        ]
+       ]
+      ],
+      [
+       80,
+       2,
+       37,
+       {},
+       [
+        [
+         "O",
+         "1",
+         "customers: 5\n"
+        ]
+       ]
+      ],
+      [
+       82,
+       2,
+       38,
+       {},
+       [
+        [
+         "O",
+         "1",
+         "total: 299.5\n"
+        ],
+        [
+         "R",
+         "None"
+        ]
+       ]
+      ]
+     ],
+     "b": [
+      [
+       1,
+       1,
+       1,
+       {}
+      ],
+      [
+       2,
+       1,
+       2,
+       {
+        "sys": [
+         "<module 'sys' (built-in)>",
+         "7b63b10916e5",
+         "module"
+        ]
+       }
+      ],
+      [
+       3,
+       1,
+       4,
+       {
+        "EU_RATE": "0.2"
+       }
+      ],
+      [
+       4,
+       1,
+       9,
+       {
+        "load": [
+         "<function load at 0x…>",
+         "4ef35e083d9f",
+         "function"
+        ]
+       }
+      ],
+      [
+       5,
+       1,
+       14,
+       {
+        "rate_for": [
+         "<function rate_for at 0x…>",
+         "d1357f07abac",
+         "function"
+        ]
+       }
+      ],
+      [
+       6,
+       1,
+       20,
+       {
+        "parse_amount": [
+         "<function parse_amount at 0x…>",
+         "9920cef152de",
+         "function"
+        ]
+       }
+      ],
+      [
+       7,
+       1,
+       24,
+       {
+        "total": [
+         "<function total at 0x…>",
+         "13d5fdca7559",
+         "function"
+        ]
+       }
+      ],
+      [
+       8,
+       1,
+       36,
+       {
+        "main": [
+         "<function main at 0x…>",
+         "591c2c156deb",
+         "function"
+        ]
+       }
+      ],
+      [
+       9,
+       1,
+       43,
+       {},
+       [
+        [
+         "R",
+         "None"
+        ]
+       ]
+      ],
+      [
+       11,
+       2,
+       37,
+       {
+        "rows": [
+         "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+         "3f5fac239c43",
+         "list"
+        ]
+       }
+      ],
+      [
+       13,
+       3,
+       10,
+       {
+        "fh": [
+         "<_io.TextIOWrapper name='data/invoices.csv' mode='r' encoding='utf-8'>",
+         "2c005a0a08f0",
+         "TextIOWrapper"
+        ]
+       }
+      ],
+      [
+       14,
+       3,
+       11,
+       {}
+      ],
+      [
+       15,
+       3,
+       10,
+       {},
+       [
+        [
+         "R",
+         [
+          "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+          "3f5fac239c43",
+          "list"
+         ]
+        ]
+       ]
+      ],
+      [
+       17,
+       2,
+       38,
+       {
+        "t": "308.6"
+       }
+      ],
+      [
+       19,
+       4,
+       25,
+       {
+        "out": "0.0"
+       }
+      ],
+      [
+       20,
+       4,
+       26,
+       {
+        "name": "'Acme'",
+        "region": "'EU'",
+        "amount": "'120.00'"
+       }
+      ],
+      [
+       21,
+       4,
+       27,
+       {}
+      ],
+      [
+       22,
+       4,
+       28,
+       {
+        "net": "120.0"
+       }
+      ],
+      [
+       24,
+       5,
+       21,
+       {},
+       [
+        [
+         "R",
+         "120.0"
+        ]
+       ]
+      ],
+      [
+       26,
+       4,
+       32,
+       {
+        "out": "144.0"
+       }
+      ],
+      [
+       28,
+       6,
+       15,
+       {}
+      ],
+      [
+       29,
+       6,
+       16,
+       {},
+       [
+        [
+         "R",
+         "0.2"
+        ]
+       ]
+      ],
+      [
+       31,
+       4,
+       26,
+       {
+        "name": "'Globex'",
+        "region": "'US'",
+        "amount": "'80.00'"
+       }
+      ],
+      [
+       32,
+       4,
+       27,
+       {}
+      ],
+      [
+       33,
+       4,
+       28,
+       {
+        "net": "80.0"
+       }
+      ],
+      [
+       35,
+       7,
+       21,
+       {},
+       [
+        [
+         "R",
+         "80.0"
+        ]
+       ]
+      ],
+      [
+       37,
+       4,
+       32,
+       {
+        "out": "224.0"
+       }
+      ],
+      [
+       39,
+       8,
+       15,
+       {}
+      ],
+      [
+       40,
+       8,
+       17,
+       {},
+       [
+        [
+         "R",
+         "0.0"
+        ]
+       ]
+      ],
+      [
+       42,
+       4,
+       26,
+       {
+        "name": "'Initech'",
+        "region": "'EU '",
+        "amount": "'45.50'"
+       }
+      ],
+      [
+       43,
+       4,
+       27,
+       {}
+      ],
+      [
+       44,
+       4,
+       28,
+       {
+        "net": "45.5"
+       }
+      ],
+      [
+       46,
+       9,
+       21,
+       {},
+       [
+        [
+         "R",
+         "45.5"
+        ]
+       ]
+      ],
+      [
+       48,
+       4,
+       32,
+       {
+        "out": "278.6"
+       }
+      ],
+      [
+       50,
+       10,
+       15,
+       {}
+      ],
+      [
+       51,
+       10,
+       16,
+       {},
+       [
+        [
+         "R",
+         "0.2"
+        ]
+       ]
+      ],
+      [
+       53,
+       4,
+       26,
+       {
+        "name": "'Umbrella'",
+        "region": "'EU'",
+        "amount": "'n/a'"
+       }
+      ],
+      [
+       54,
+       4,
+       27,
+       {}
+      ],
+      [
+       55,
+       4,
+       28,
+       {},
+       [
+        [
+         "X",
+         "ValueError",
+         "could not convert string to float: 'n/a'"
+        ],
+        [
+         "H"
+        ]
+       ]
+      ],
+      [
+       57,
+       11,
+       21,
+       {},
+       [
+        [
+         "X",
+         "ValueError",
+         "could not convert string to float: 'n/a'"
+        ],
+        [
+         "U"
+        ]
+       ]
+      ],
+      [
+       62,
+       4,
+       29,
+       {
+        "e": [
+         "ValueError(\"could not convert string to float: 'n/a'\")",
+         "35fa45647a5b",
+         "ValueError"
+        ]
+       }
+      ],
+      [
+       63,
+       4,
+       30,
+       {},
+       [
+        [
+         "O",
+         "2",
+         "skip Umbrella: could not convert string to float: 'n/a'\n"
+        ]
+       ]
+      ],
+      [
+       65,
+       4,
+       31,
+       {
+        "e": null
+       }
+      ],
+      [
+       66,
+       4,
+       26,
+       {
+        "name": "'Hooli'",
+        "region": "'US'",
+        "amount": "'30.00'"
+       }
+      ],
+      [
+       67,
+       4,
+       27,
+       {}
+      ],
+      [
+       68,
+       4,
+       28,
+       {
+        "net": "30.0"
+       }
+      ],
+      [
+       70,
+       12,
+       21,
+       {},
+       [
+        [
+         "R",
+         "30.0"
+        ]
+       ]
+      ],
+      [
+       72,
+       4,
+       32,
+       {
+        "out": "308.6"
+       }
+      ],
+      [
+       74,
+       13,
+       15,
+       {}
+      ],
+      [
+       75,
+       13,
+       17,
+       {},
+       [
+        [
+         "R",
+         "0.0"
+        ]
+       ]
+      ],
+      [
+       77,
+       4,
+       26,
+       {}
+      ],
+      [
+       78,
+       4,
+       33,
+       {},
+       [
+        [
+         "R",
+         "308.6"
+        ]
+       ]
+      ],
+      [
+       80,
+       2,
+       39,
+       {},
+       [
+        [
+         "O",
+         "1",
+         "customers: 5\n"
+        ]
+       ]
+      ],
+      [
+       82,
+       2,
+       40,
+       {},
+       [
+        [
+         "O",
+         "1",
+         "total: 308.6\n"
+        ],
+        [
+         "R",
+         "None"
+        ]
+       ]
+      ]
+     ]
+    },
+    "stacks": {
+     "a": {
+      "1": {
+       "parent": 0,
+       "cid": 1,
+       "line": 0,
+       "ei": "main",
+       "first": 0,
+       "last": 85
+      },
+      "2": {
+       "parent": 1,
+       "cid": 2,
+       "line": 41,
+       "ei": "main>main@41#1",
+       "first": 10,
+       "last": 84
+      },
+      "3": {
+       "parent": 2,
+       "cid": 3,
+       "line": 35,
+       "ei": "main>main@41#1>load@35#1",
+       "first": 12,
+       "last": 16
+      },
+      "4": {
+       "parent": 2,
+       "cid": 4,
+       "line": 36,
+       "ei": "main>main@41#1>total@36#1",
+       "first": 18,
+       "last": 79
+      },
+      "5": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#1",
+       "first": 23,
+       "last": 25
+      },
+      "6": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#1",
+       "first": 27,
+       "last": 30
+      },
+      "7": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#2",
+       "first": 34,
+       "last": 36
+      },
+      "8": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#2",
+       "first": 38,
+       "last": 41
+      },
+      "9": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#3",
+       "first": 45,
+       "last": 47
+      },
+      "10": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+       "first": 49,
+       "last": 52
+      },
+      "11": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#4",
+       "first": 56,
+       "last": 59
+      },
+      "12": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#5",
+       "first": 69,
+       "last": 71
+      },
+      "13": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#4",
+       "first": 73,
+       "last": 76
+      }
+     },
+     "b": {
+      "1": {
+       "parent": 0,
+       "cid": 1,
+       "line": 0,
+       "ei": "main",
+       "first": 0,
+       "last": 85
+      },
+      "2": {
+       "parent": 1,
+       "cid": 2,
+       "line": 43,
+       "ei": "main>main@43#1",
+       "first": 10,
+       "last": 84
+      },
+      "3": {
+       "parent": 2,
+       "cid": 3,
+       "line": 37,
+       "ei": "main>main@43#1>load@37#1",
+       "first": 12,
+       "last": 16
+      },
+      "4": {
+       "parent": 2,
+       "cid": 4,
+       "line": 38,
+       "ei": "main>main@43#1>total@38#1",
+       "first": 18,
+       "last": 79
+      },
+      "5": {
+       "parent": 4,
+       "cid": 5,
+       "line": 28,
+       "ei": "main>main@43#1>total@38#1>parse_amount@28#1",
+       "first": 23,
+       "last": 25
+      },
+      "6": {
+       "parent": 4,
+       "cid": 6,
+       "line": 32,
+       "ei": "main>main@43#1>total@38#1>rate_for@32#1",
+       "first": 27,
+       "last": 30
+      },
+      "7": {
+       "parent": 4,
+       "cid": 5,
+       "line": 28,
+       "ei": "main>main@43#1>total@38#1>parse_amount@28#2",
+       "first": 34,
+       "last": 36
+      },
+      "8": {
+       "parent": 4,
+       "cid": 6,
+       "line": 32,
+       "ei": "main>main@43#1>total@38#1>rate_for@32#2",
+       "first": 38,
+       "last": 41
+      },
+      "9": {
+       "parent": 4,
+       "cid": 5,
+       "line": 28,
+       "ei": "main>main@43#1>total@38#1>parse_amount@28#3",
+       "first": 45,
+       "last": 47
+      },
+      "10": {
+       "parent": 4,
+       "cid": 6,
+       "line": 32,
+       "ei": "main>main@43#1>total@38#1>rate_for@32#3",
+       "first": 49,
+       "last": 52
+      },
+      "11": {
+       "parent": 4,
+       "cid": 5,
+       "line": 28,
+       "ei": "main>main@43#1>total@38#1>parse_amount@28#4",
+       "first": 56,
+       "last": 59
+      },
+      "12": {
+       "parent": 4,
+       "cid": 5,
+       "line": 28,
+       "ei": "main>main@43#1>total@38#1>parse_amount@28#5",
+       "first": 69,
+       "last": 71
+      },
+      "13": {
+       "parent": 4,
+       "cid": 6,
+       "line": 32,
+       "ei": "main>main@43#1>total@38#1>rate_for@32#4",
+       "first": 73,
+       "last": 76
+      }
+     }
+    },
+    "init": {
+     "a": {
+      "1": {},
+      "2": {},
+      "3": {
+       "path": "'data/invoices.csv'"
+      },
+      "4": {
+       "rows": [
+        "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+        "3f5fac239c43",
+        "list"
+       ]
+      },
+      "5": {
+       "text": "'120.00'"
+      },
+      "6": {
+       "region": "'EU'"
+      },
+      "7": {
+       "text": "'80.00'"
+      },
+      "8": {
+       "region": "'US'"
+      },
+      "9": {
+       "text": "'45.50'"
+      },
+      "10": {
+       "region": "'EU '"
+      },
+      "11": {
+       "text": "'n/a'"
+      },
+      "12": {
+       "text": "'30.00'"
+      },
+      "13": {
+       "region": "'US'"
+      }
+     },
+     "b": {
+      "1": {},
+      "2": {},
+      "3": {
+       "path": "'data/invoices.csv'"
+      },
+      "4": {
+       "rows": [
+        "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+        "3f5fac239c43",
+        "list"
+       ]
+      },
+      "5": {
+       "text": "'120.00'"
+      },
+      "6": {
+       "region": "'EU'"
+      },
+      "7": {
+       "text": "'80.00'"
+      },
+      "8": {
+       "region": "'US'"
+      },
+      "9": {
+       "text": "'45.50'"
+      },
+      "10": {
+       "region": "'EU '"
+      },
+      "11": {
+       "text": "'n/a'"
+      },
+      "12": {
+       "text": "'30.00'"
+      },
+      "13": {
+       "region": "'US'"
+      }
+     }
+    },
+    "pairs": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      13,
+      13
+     ],
+     [
+      14,
+      14
+     ],
+     [
+      15,
+      15
+     ],
+     [
+      17,
+      17
+     ],
+     [
+      19,
+      19
+     ],
+     [
+      20,
+      20
+     ],
+     [
+      21,
+      21
+     ],
+     [
+      22,
+      22
+     ],
+     [
+      24,
+      24
+     ],
+     [
+      26,
+      26
+     ],
+     [
+      28,
+      28
+     ],
+     [
+      29,
+      29
+     ],
+     [
+      31,
+      31
+     ],
+     [
+      32,
+      32
+     ],
+     [
+      33,
+      33
+     ],
+     [
+      35,
+      35
+     ],
+     [
+      37,
+      37
+     ],
+     [
+      39,
+      39
+     ],
+     [
+      40,
+      40
+     ],
+     [
+      42,
+      42
+     ],
+     [
+      43,
+      43
+     ],
+     [
+      44,
+      44
+     ],
+     [
+      46,
+      46
+     ],
+     [
+      48,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      51,
+      null
+     ],
+     [
+      null,
+      51
+     ],
+     [
+      53,
+      53
+     ],
+     [
+      54,
+      54
+     ],
+     [
+      55,
+      55
+     ],
+     [
+      57,
+      57
+     ],
+     [
+      62,
+      62
+     ],
+     [
+      63,
+      63
+     ],
+     [
+      65,
+      65
+     ],
+     [
+      66,
+      66
+     ],
+     [
+      67,
+      67
+     ],
+     [
+      68,
+      68
+     ],
+     [
+      70,
+      70
+     ],
+     [
+      72,
+      72
+     ],
+     [
+      74,
+      74
+     ],
+     [
+      75,
+      75
+     ],
+     [
+      77,
+      77
+     ],
+     [
+      78,
+      78
+     ],
+     [
+      80,
+      80
+     ],
+     [
+      82,
+      82
+     ]
+    ]
+   }
+  ],
+  "total": {
+   "a": 54,
+   "b": 54
+  },
+  "density": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    11,
+    0
+   ],
+   [
+    12,
+    0
+   ],
+   [
+    13,
+    0
+   ],
+   [
+    14,
+    0
+   ],
+   [
+    15,
+    0
+   ],
+   [
+    16,
+    0
+   ],
+   [
+    17,
+    0
+   ],
+   [
+    18,
+    0
+   ],
+   [
+    19,
+    0
+   ],
+   [
+    20,
+    0
+   ],
+   [
+    21,
+    0
+   ],
+   [
+    22,
+    0
+   ],
+   [
+    23,
+    0
+   ],
+   [
+    24,
+    0
+   ],
+   [
+    25,
+    0
+   ],
+   [
+    26,
+    0
+   ],
+   [
+    27,
+    0
+   ],
+   [
+    28,
+    0
+   ],
+   [
+    29,
+    0
+   ],
+   [
+    30,
+    0
+   ],
+   [
+    31,
+    0
+   ],
+   [
+    32,
+    0
+   ],
+   [
+    33,
+    0
+   ],
+   [
+    34,
+    0
+   ],
+   [
+    35,
+    0
+   ],
+   [
+    36,
+    0
+   ],
+   [
+    37,
+    0
+   ],
+   [
+    38,
+    0
+   ],
+   [
+    39,
+    0
+   ],
+   [
+    40,
+    0
+   ],
+   [
+    41,
+    0
+   ],
+   [
+    42,
+    0
+   ],
+   [
+    43,
+    0
+   ],
+   [
+    44,
+    0
+   ],
+   [
+    45,
+    0
+   ],
+   [
+    46,
+    0
+   ],
+   [
+    47,
+    0
+   ],
+   [
+    48,
+    1
+   ],
+   [
+    49,
+    0
+   ],
+   [
+    50,
+    0
+   ],
+   [
+    51,
+    1
+   ],
+   [
+    52,
+    1
+   ],
+   [
+    53,
+    0
+   ],
+   [
+    54,
+    0
+   ],
+   [
+    55,
+    0
+   ],
+   [
+    56,
+    0
+   ],
+   [
+    57,
+    0
+   ],
+   [
+    58,
+    0
+   ],
+   [
+    59,
+    0
+   ],
+   [
+    60,
+    0
+   ],
+   [
+    61,
+    0
+   ],
+   [
+    62,
+    0
+   ],
+   [
+    63,
+    0
+   ],
+   [
+    64,
+    0
+   ],
+   [
+    65,
+    0
+   ],
+   [
+    66,
+    0
+   ],
+   [
+    67,
+    0
+   ],
+   [
+    68,
+    0
+   ],
+   [
+    69,
+    0
+   ],
+   [
+    70,
+    0
+   ],
+   [
+    71,
+    0
+   ],
+   [
+    72,
+    0
+   ],
+   [
+    73,
+    0
+   ],
+   [
+    74,
+    0
+   ],
+   [
+    75,
+    0
+   ],
+   [
+    76,
+    0
+   ],
+   [
+    77,
+    0
+   ],
+   [
+    78,
+    0
+   ],
+   [
+    79,
+    0
+   ],
+   [
+    80,
+    0
+   ],
+   [
+    81,
+    0
+   ],
+   [
+    82,
+    1
+   ],
+   [
+    83,
+    0
+   ],
+   [
+    84,
+    0
+   ],
+   [
+    85,
+    0
+   ]
+  ]
+ },
+ "output": {
+  "stdout": {
+   "A": "customers: 5\ntotal: 299.5\n",
+   "B": "customers: 5\ntotal: 308.6\n",
+   "first_diff": {
+    "stream": "stdout",
+    "line": 2,
+    "col": 8,
+    "offset_a": 20,
+    "offset_b": 20,
+    "a_seq": 82,
+    "b_seq": 82,
+    "a_text": "total: 299.5",
+    "b_text": "total: 308.6"
+   },
+   "spans": {
+    "A": [
+     [
+      0,
+      13,
+      80
+     ],
+     [
+      13,
+      26,
+      82
+     ]
+    ],
+    "B": [
+     [
+      0,
+      13,
+      80
+     ],
+     [
+      13,
+      26,
+      82
+     ]
+    ]
+   },
+   "truncated": {
+    "A": false,
+    "B": false
+   }
+  },
+  "stderr": {
+   "A": "skip Umbrella: could not convert string to float: 'n/a'\n",
+   "B": "skip Umbrella: could not convert string to float: 'n/a'\n",
+   "first_diff": null,
+   "spans": {
+    "A": [
+     [
+      0,
+      56,
+      63
+     ]
+    ],
+    "B": [
+     [
+      0,
+      56,
+      63
+     ]
+    ]
+   },
+   "truncated": {
+    "A": false,
+    "B": false
+   }
+  }
+ },
+ "explain": null,
+ "options": {
+  "mask": [],
+  "mask_re": [],
+  "mask_time": false,
+  "builtin_masks": true,
+  "float_tol": 0.0,
+  "max_steps": 2000000,
+  "repr_len": 120,
+  "max_elems": 64,
+  "max_depth": 3,
+  "threads": "main",
+  "process": null,
+  "include": [],
+  "exclude": [],
+  "root": null
+ }
+}

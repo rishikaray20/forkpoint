@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- forkpoint viewer template. report/html.py substitutes the four
+     placeholders (title, style, data, script) exactly once each, in a fixed
+     order; see the html.py docstring. Never spell a placeholder name in a
+     comment. Contract: exactly one JSON data script element. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="generator" content="forkpoint">
+<title>FP_TITLE</title>
+<style>/*FP_CSS*/</style>
+</head>
+<body>
+<div id="app" class="fp-app" aria-busy="true">
+  <header id="fp-top" class="topbar"></header>
+  <div id="fp-banner" class="banner" hidden></div>
+  <section id="fp-subway" class="mapwrap" aria-label="Timeline subway map"></section>
+  <main id="fp-main" class="workspace">
+    <section id="fp-source" class="card source" aria-label="Source"></section>
+    <section id="fp-output" class="card output" aria-label="Program output"></section>
+    <section id="fp-locals" class="card locals" aria-label="Variables"></section>
+    <section id="fp-stack" class="card stack" aria-label="Call stacks"></section>
+    <aside id="fp-side" class="card side" aria-label="Causal chain and divergences"></aside>
+  </main>
+  <div id="fp-tip" class="tip" role="tooltip" hidden></div>
+  <div id="fp-toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="fp-overlay" class="overlay" hidden></div>
+  <noscript><p class="noscript">This report needs JavaScript to render. The raw data is in the
+    report.fpdiff.json file next to this page.</p></noscript>
+</div>
+<script type="application/json" id="fp-data">FP_DATA</script>
+<script>/*FP_JS*/</script>
+</body>
+</html>

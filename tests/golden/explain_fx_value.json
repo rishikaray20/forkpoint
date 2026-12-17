@@ -1,0 +1,253 @@
+{
+  "forkpoint_digest": 1,
+  "mode": "run",
+  "redacted": false,
+  "runs": {
+    "A": {
+      "label": "A",
+      "cmd": [
+        "python",
+        "fx_value.py",
+        "a"
+      ],
+      "exit": 0,
+      "steps": 19,
+      "seed": "0",
+      "truncated": false,
+      "complete": true,
+      "timed_out": false,
+      "env": {
+        "PYTHONHASHSEED": "0",
+        "FORKPOINT_RUN_INDEX": "1"
+      }
+    },
+    "B": {
+      "label": "B",
+      "cmd": [
+        "python",
+        "fx_value.py",
+        "b"
+      ],
+      "exit": 0,
+      "steps": 19,
+      "seed": "0",
+      "truncated": false,
+      "complete": true,
+      "timed_out": false,
+      "env": {
+        "PYTHONHASHSEED": "0",
+        "FORKPOINT_RUN_INDEX": "2"
+      }
+    }
+  },
+  "verdict": "Runs fork at fx_value.py:28 in load_rate: line is 'rate=0.20' vs 'rate=0.25'.",
+  "narrative": [
+    "The difference comes from the file rate.cfg (line 1).",
+    "It reaches stdout line 2: 'tax = 20.0' vs 'tax = 25.0'."
+  ],
+  "counts": {
+    "VALUE": 5,
+    "OUTPUT": 1
+  },
+  "identical_prefix": 9,
+  "match_ratio": 1.0,
+  "warnings": [],
+  "fork": {
+    "id": 1,
+    "kind": "VALUE",
+    "side": "both",
+    "a": {
+      "seq": 12,
+      "file": "fx_value.py",
+      "line": 28,
+      "qual": "load_rate",
+      "ei": "main>main@43#1>load_rate@37#1"
+    },
+    "b": {
+      "seq": 12,
+      "file": "fx_value.py",
+      "line": 28,
+      "qual": "load_rate",
+      "ei": "main>main@43#1>load_rate@37#1"
+    },
+    "group": "fx_value.py:28",
+    "vars": [
+      {
+        "name": "line",
+        "a": "'rate=0.20'",
+        "b": "'rate=0.25'"
+      }
+    ],
+    "downstream": false,
+    "detail": {
+      "where": "delta"
+    },
+    "note": "read from 'rate.cfg'"
+  },
+  "chain": [
+    {
+      "side": "both",
+      "seq": {
+        "a": 12,
+        "b": 12
+      },
+      "file": "fx_value.py",
+      "line": 28,
+      "var": "line",
+      "a": "'rate=0.20'",
+      "b": "'rate=0.25'",
+      "edge": "data",
+      "note": "fh.readline() returned 'rate=0.2…'"
+    }
+  ],
+  "chain_truncated": false,
+  "origin": {
+    "origin": "INPUT",
+    "label": "file input rate.cfg",
+    "file": "fx_value.py",
+    "line": 28,
+    "side": "both",
+    "seq": {
+      "a": 12,
+      "b": 12
+    },
+    "detail": {
+      "source": "rate.cfg",
+      "source_line": 1
+    }
+  },
+  "output_fork": {
+    "stream": "stdout",
+    "line": 2,
+    "col": 8,
+    "a_seq": 18,
+    "b_seq": 18,
+    "a_text": "tax = 20.0",
+    "b_text": "tax = 25.0"
+  },
+  "other_divergences": [
+    {
+      "id": 0,
+      "kind": "VALUE",
+      "side": "both",
+      "a": {
+        "seq": 3,
+        "file": "fx_value.py",
+        "line": 34,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "b": {
+        "seq": 3,
+        "file": "fx_value.py",
+        "line": 34,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "group": "fx_value.py:34",
+      "vars": [
+        "variant"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "VALUE",
+      "side": "both",
+      "a": {
+        "seq": 13,
+        "file": "fx_value.py",
+        "line": 29,
+        "qual": "load_rate",
+        "ei": "main>main@43#1>load_rate@37#1"
+      },
+      "b": {
+        "seq": 13,
+        "file": "fx_value.py",
+        "line": 29,
+        "qual": "load_rate",
+        "ei": "main>main@43#1>load_rate@37#1"
+      },
+      "group": "fx_value.py:29",
+      "vars": [
+        "rate"
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "VALUE",
+      "side": "both",
+      "a": {
+        "seq": 16,
+        "file": "fx_value.py",
+        "line": 38,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "b": {
+        "seq": 16,
+        "file": "fx_value.py",
+        "line": 38,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "group": "fx_value.py:38",
+      "vars": [
+        "cfg"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "OUTPUT",
+      "side": "both",
+      "a": {
+        "seq": 18,
+        "file": "fx_value.py",
+        "line": 40,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "b": {
+        "seq": 18,
+        "file": "fx_value.py",
+        "line": 40,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "group": "fx_value.py:40",
+      "vars": []
+    },
+    {
+      "id": 5,
+      "kind": "VALUE",
+      "side": "both",
+      "a": {
+        "seq": 17,
+        "file": "fx_value.py",
+        "line": 38,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "b": {
+        "seq": 17,
+        "file": "fx_value.py",
+        "line": 38,
+        "qual": "main",
+        "ei": "main>main@43#1"
+      },
+      "group": "fx_value.py:38",
+      "vars": [
+        "tax"
+      ]
+    }
+  ],
+  "more_divergences": 0,
+  "sources": [
+    {
+      "file": "fx_value.py",
+      "rev": "both",
+      "first": 16,
+      "last": 40,
+      "text": "  16 | #   OUTPUT fork: stdout line 2, col 8 (\"tax = 20.0\" vs \"tax = 25.0\"), written at line 40\n  17 | #   chain from the output: tax (line 38) <- rate (line 37, return of load_rate)\n  18 | #          <- rate (line 29) <- line (line 28)\n  19 | #          ORIGIN: INPUT rate.cfg line 1 (uses at line 28 are equal: fh)\n  20 | import os\n  21 | import sys\n  22 | \n  23 | HERE = os.path.dirname(os.path.abspath(__file__))\n  24 | \n  25 | \n  26 | def load_rate(path):\n  27 |     with open(path, encoding=\"utf-8\") as fh:  # @OPEN\n>>28 |         line = fh.readline()  # @READLINE\n  29 |     rate = float(line.split(\"=\")[1])  # @READ\n  30 |     return rate\n  31 | \n  32 | \n  33 | def main():\n  34 |     variant = sys.argv[1]  # @ARGV\n  35 |     os.chdir(os.path.join(HERE, \"cfg_\" + variant))  # @CHDIR\n  36 |     price = 100.0\n  37 |     rate = load_rate(\"rate.cfg\")  # @CALL\n  38 |     tax = round(price * rate, 2)  # @TAX\n  39 |     print(\"price =\", price)\n  40 |     print(\"tax =\", tax)  # @PRINT"
+    }
+  ]
+}

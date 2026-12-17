@@ -1,0 +1,3735 @@
+{
+ "fp": 1,
+ "tool": {
+  "name": "forkpoint",
+  "version": "1.0.0"
+ },
+ "mode": "diff",
+ "created": "2026-12-17T14:12:00+00:00",
+ "runs": {
+  "A": {
+   "cmd": [
+    "python",
+    "shop.py",
+    "data/invoices.csv"
+   ],
+   "original_cmd": null,
+   "exit": 0,
+   "steps": 47,
+   "seed": "0",
+   "label": "A",
+   "git": null,
+   "cwd": "C:/srv/shop/2026-11",
+   "root": "C:/srv/shop/2026-11",
+   "process": 0,
+   "processes": [
+    {
+     "ordinal": 0,
+     "pid": 4242,
+     "argv": [
+      "shop.py",
+      "data/invoices.csv"
+     ]
+    }
+   ],
+   "truncated": false,
+   "complete": true,
+   "timed_out": false,
+   "duration_ms": 118,
+   "trace": null,
+   "env": {
+    "PYTHONHASHSEED": "0",
+    "FORKPOINT_RUN_INDEX": "1"
+   }
+  },
+  "B": {
+   "cmd": [
+    "python",
+    "shop.py",
+    "data/invoices.csv"
+   ],
+   "original_cmd": null,
+   "exit": 0,
+   "steps": 54,
+   "seed": "0",
+   "label": "B",
+   "git": null,
+   "cwd": "C:/srv/shop/2026-12",
+   "root": "C:/srv/shop/2026-12",
+   "process": 0,
+   "processes": [
+    {
+     "ordinal": 0,
+     "pid": 4243,
+     "argv": [
+      "shop.py",
+      "data/invoices.csv"
+     ]
+    }
+   ],
+   "truncated": false,
+   "complete": true,
+   "timed_out": false,
+   "duration_ms": 124,
+   "trace": null,
+   "env": {
+    "PYTHONHASHSEED": "0",
+    "FORKPOINT_RUN_INDEX": "2"
+   }
+  }
+ },
+ "files": {
+  "shop.py": {
+   "A": "\"\"\"Invoice totals for a list of customers (forkpoint sample program).\"\"\"\nimport sys\n\nEU_RATE = 0.20\n\n\ndef load(path):\n    with open(path, encoding=\"utf-8\") as fh:\n        return [line.rstrip(\"\\n\").split(\";\") for line in fh]\n\n\ndef rate_for(region):\n    if region == \"EU\":\n        return EU_RATE\n    return 0.0\n\n\ndef parse_amount(text):\n    return float(text)\n\n\ndef total(rows):\n    out = 0.0\n    for name, region, amount in rows:\n        try:\n            net = parse_amount(amount)\n        except ValueError as e:\n            print(f\"skip {name}: {e}\", file=sys.stderr)\n            continue\n        out += net * (1 + rate_for(region))\n    return round(out, 2)\n\n\ndef main():\n    rows = load(sys.argv[1])\n    t = total(rows)\n    print(\"customers:\", len(rows))\n    print(\"total:\", t)\n\n\nmain()\n",
+   "B": null
+  }
+ },
+ "codes": {
+  "A": {
+   "1": {
+    "file": "shop.py",
+    "qual": "<module>",
+    "first": 1,
+    "last": 41
+   },
+   "2": {
+    "file": "shop.py",
+    "qual": "main",
+    "first": 34,
+    "last": 38
+   },
+   "3": {
+    "file": "shop.py",
+    "qual": "load",
+    "first": 7,
+    "last": 9
+   },
+   "4": {
+    "file": "shop.py",
+    "qual": "total",
+    "first": 22,
+    "last": 31
+   },
+   "5": {
+    "file": "shop.py",
+    "qual": "parse_amount",
+    "first": 18,
+    "last": 19
+   },
+   "6": {
+    "file": "shop.py",
+    "qual": "rate_for",
+    "first": 12,
+    "last": 15
+   }
+  },
+  "B": {
+   "1": {
+    "file": "shop.py",
+    "qual": "<module>",
+    "first": 1,
+    "last": 41
+   },
+   "2": {
+    "file": "shop.py",
+    "qual": "main",
+    "first": 34,
+    "last": 38
+   },
+   "3": {
+    "file": "shop.py",
+    "qual": "load",
+    "first": 7,
+    "last": 9
+   },
+   "4": {
+    "file": "shop.py",
+    "qual": "total",
+    "first": 22,
+    "last": 31
+   },
+   "5": {
+    "file": "shop.py",
+    "qual": "parse_amount",
+    "first": 18,
+    "last": 19
+   },
+   "6": {
+    "file": "shop.py",
+    "qual": "rate_for",
+    "first": 12,
+    "last": 15
+   }
+  }
+ },
+ "summary": {
+  "identical_prefix": 9,
+  "fork": {
+   "id": 7,
+   "kind": "CONTROL",
+   "group": "shop.py:13",
+   "side": "both",
+   "a": {
+    "seq": 51,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 14,
+    "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+    "qual": "rate_for"
+   },
+   "b": {
+    "seq": 51,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 15,
+    "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+    "qual": "rate_for"
+   }
+  },
+  "root": {
+   "origin": "INPUT",
+   "label": "input data: data/invoices.csv line 3",
+   "file": "shop.py",
+   "line": 9,
+   "side": "both",
+   "seq": {
+    "a": 14,
+    "b": 14
+   },
+   "detail": {
+    "source": "data/invoices.csv",
+    "source_line": 3
+   }
+  },
+  "output_fork": {
+   "stream": "stdout",
+   "line": 1,
+   "col": 12,
+   "offset_a": 11,
+   "offset_b": 11,
+   "a_seq": 67,
+   "b_seq": 80,
+   "a_text": "customers: 4",
+   "b_text": "customers: 5"
+  },
+  "verdict": "Runs agree for 9 steps; the first behavioral fork is at shop.py:13 in rate_for(): A takes the then-branch, B falls through to return 0.0.",
+  "narrative": [
+   "B fell through at shop.py:13 because `region` was 'EU␠' (B) instead of 'EU' (A). `region` came from `rows` at shop.py:24, read from data/invoices.csv line 3.",
+   "Rejoins at shop.py:25 after 1 divergent step. 1 more divergence region.",
+   "B raised ValueError at shop.py:19 in parse_amount(): could not convert string to float: 'n/a'.",
+   "Output differs at stdout line 1 col 12: 'customers: 4' vs 'customers: 5'."
+  ],
+  "counts": {
+   "VALUE": 10,
+   "CONTROL": 2,
+   "MISSING_CALL": 1,
+   "EXTRA_ITERATION": 1,
+   "EXCEPTION": 1,
+   "OUTPUT": 2
+  },
+  "match_ratio": 0.796296,
+  "matched_steps": 43,
+  "regions": 2,
+  "warnings": []
+ },
+ "divergences": [
+  {
+   "id": 0,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 11,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 35,
+    "ei": "main>main@41#1",
+    "qual": "main"
+   },
+   "b": {
+    "seq": 11,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 35,
+    "ei": "main>main@41#1",
+    "qual": "main"
+   },
+   "vars": [
+    {
+     "name": "rows",
+     "a": [
+      "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+      "8038bbc4eab9",
+      "list"
+     ],
+     "b": [
+      "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+      "3f5fac239c43",
+      "list"
+     ]
+    }
+   ],
+   "region": null,
+   "group": "shop.py:35",
+   "downstream": false,
+   "detail": {
+    "where": "delta"
+   },
+   "note": ""
+  },
+  {
+   "id": 1,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 16,
+    "fid": 3,
+    "file": "shop.py",
+    "line": 8,
+    "ei": "main>main@41#1>load@35#1",
+    "qual": "load"
+   },
+   "b": {
+    "seq": 16,
+    "fid": 3,
+    "file": "shop.py",
+    "line": 8,
+    "ei": "main>main@41#1>load@35#1",
+    "qual": "load"
+   },
+   "vars": [
+    {
+     "name": "<return>",
+     "a": [
+      "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+      "8038bbc4eab9",
+      "list"
+     ],
+     "b": [
+      "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+      "3f5fac239c43",
+      "list"
+     ]
+    }
+   ],
+   "region": null,
+   "group": "shop.py:9",
+   "downstream": false,
+   "detail": {
+    "where": "return"
+   },
+   "note": ""
+  },
+  {
+   "id": 2,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 17,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 36,
+    "ei": "main>main@41#1",
+    "qual": "main"
+   },
+   "b": {
+    "seq": 17,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 36,
+    "ei": "main>main@41#1",
+    "qual": "main"
+   },
+   "vars": [
+    {
+     "name": "t",
+     "a": "296.6",
+     "b": "299.5",
+     "downstream": true
+    }
+   ],
+   "region": null,
+   "group": "shop.py:36",
+   "downstream": true,
+   "detail": {
+    "where": "delta"
+   },
+   "note": ""
+  },
+  {
+   "id": 3,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 18,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 36,
+    "ei": "main>main@41#1",
+    "qual": "main"
+   },
+   "b": {
+    "seq": 18,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 36,
+    "ei": "main>main@41#1",
+    "qual": "main"
+   },
+   "vars": [
+    {
+     "name": "rows",
+     "a": [
+      "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+      "8038bbc4eab9",
+      "list"
+     ],
+     "b": [
+      "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+      "3f5fac239c43",
+      "list"
+     ],
+     "downstream": true
+    }
+   ],
+   "region": null,
+   "group": "shop.py:36",
+   "downstream": true,
+   "detail": {
+    "where": "args"
+   },
+   "note": ""
+  },
+  {
+   "id": 4,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 42,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 24,
+    "ei": "main>main@41#1>total@36#1[24:3]",
+    "qual": "total"
+   },
+   "b": {
+    "seq": 42,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 24,
+    "ei": "main>main@41#1>total@36#1[24:3]",
+    "qual": "total"
+   },
+   "vars": [
+    {
+     "name": "region",
+     "a": "'EU'",
+     "b": "'EU '",
+     "downstream": true
+    }
+   ],
+   "region": null,
+   "group": "shop.py:24",
+   "downstream": true,
+   "detail": {
+    "where": "delta"
+   },
+   "note": ""
+  },
+  {
+   "id": 5,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 48,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 30,
+    "ei": "main>main@41#1>total@36#1[24:3]",
+    "qual": "total"
+   },
+   "b": {
+    "seq": 48,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 30,
+    "ei": "main>main@41#1>total@36#1[24:3]",
+    "qual": "total"
+   },
+   "vars": [
+    {
+     "name": "out",
+     "a": "278.6",
+     "b": "269.5",
+     "downstream": true
+    }
+   ],
+   "region": null,
+   "group": "shop.py:30",
+   "downstream": true,
+   "detail": {
+    "where": "delta"
+   },
+   "note": ""
+  },
+  {
+   "id": 6,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 49,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 30,
+    "ei": "main>main@41#1>total@36#1[24:3]",
+    "qual": "total"
+   },
+   "b": {
+    "seq": 49,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 30,
+    "ei": "main>main@41#1>total@36#1[24:3]",
+    "qual": "total"
+   },
+   "vars": [
+    {
+     "name": "region",
+     "a": "'EU'",
+     "b": "'EU '",
+     "downstream": true
+    }
+   ],
+   "region": null,
+   "group": "shop.py:30",
+   "downstream": true,
+   "detail": {
+    "where": "args"
+   },
+   "note": ""
+  },
+  {
+   "id": 7,
+   "kind": "CONTROL",
+   "side": "both",
+   "a": {
+    "seq": 51,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 14,
+    "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+    "qual": "rate_for"
+   },
+   "b": {
+    "seq": 51,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 15,
+    "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+    "qual": "rate_for"
+   },
+   "vars": [
+    {
+     "name": "region",
+     "a": "'EU'",
+     "b": "'EU '"
+    }
+   ],
+   "region": 0,
+   "group": "shop.py:13",
+   "downstream": false,
+   "detail": {
+    "branch_line": 13,
+    "branch_seq": {
+     "a": 50,
+     "b": 50
+    },
+    "a_lines": [
+     14
+    ],
+    "b_lines": [
+     15
+    ],
+    "na": 1,
+    "nb": 1,
+    "test": "region == \"EU\"",
+    "taken": {
+     "a": "then",
+     "b": "after"
+    },
+    "cond": {
+     "a": true,
+     "b": null
+    },
+    "at_start": false
+   },
+   "note": "A returns EU_RATE, B falls through to return 0.0"
+  },
+  {
+   "id": 8,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 52,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 14,
+    "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+    "qual": "rate_for"
+   },
+   "b": {
+    "seq": 52,
+    "fid": 10,
+    "file": "shop.py",
+    "line": 15,
+    "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+    "qual": "rate_for"
+   },
+   "vars": [
+    {
+     "name": "<return>",
+     "a": "0.2",
+     "b": "0.0",
+     "downstream": true
+    }
+   ],
+   "region": 0,
+   "group": "shop.py:14",
+   "downstream": true,
+   "detail": {
+    "where": "return"
+   },
+   "note": ""
+  },
+  {
+   "id": 9,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 53,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 24,
+    "ei": "main>main@41#1>total@36#1[24:4]",
+    "qual": "total"
+   },
+   "b": {
+    "seq": 53,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 24,
+    "ei": "main>main@41#1>total@36#1[24:4]",
+    "qual": "total"
+   },
+   "vars": [
+    {
+     "name": "amount",
+     "a": "'15.00'",
+     "b": "'n/a'",
+     "downstream": true
+    }
+   ],
+   "region": 0,
+   "group": "shop.py:24",
+   "downstream": true,
+   "detail": {
+    "where": "delta"
+   },
+   "note": ""
+  },
+  {
+   "id": 10,
+   "kind": "EXCEPTION",
+   "side": "both",
+   "a": {
+    "seq": 57,
+    "fid": 11,
+    "file": "shop.py",
+    "line": 19,
+    "ei": "main>main@41#1>total@36#1>parse_amount@26#4",
+    "qual": "parse_amount"
+   },
+   "b": {
+    "seq": 57,
+    "fid": 11,
+    "file": "shop.py",
+    "line": 19,
+    "ei": "main>main@41#1>total@36#1>parse_amount@26#4",
+    "qual": "parse_amount"
+   },
+   "vars": [],
+   "region": 1,
+   "group": "shop.py:19",
+   "downstream": false,
+   "detail": {
+    "a": null,
+    "b": {
+     "type": "ValueError",
+     "msg": "could not convert string to float: 'n/a'"
+    },
+    "escaped": true,
+    "frames": 1,
+    "skipped": {
+     "a": 0,
+     "b": 0
+    }
+   },
+   "note": "float('n/a') raises in B only"
+  },
+  {
+   "id": 11,
+   "kind": "CONTROL",
+   "side": "both",
+   "a": {
+    "seq": 59,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 30,
+    "ei": "main>main@41#1>total@36#1[24:4]",
+    "qual": "total"
+   },
+   "b": {
+    "seq": 62,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 27,
+    "ei": "main>main@41#1>total@36#1[24:4]",
+    "qual": "total"
+   },
+   "vars": [],
+   "region": 1,
+   "group": "shop.py:26",
+   "downstream": false,
+   "detail": {
+    "branch_line": 26,
+    "branch_seq": {
+     "a": 55,
+     "b": 55
+    },
+    "a_lines": [
+     30
+    ],
+    "b_lines": [
+     27,
+     28,
+     29
+    ],
+    "na": 3,
+    "nb": 3,
+    "test": "",
+    "taken": {
+     "a": "try",
+     "b": "handler ValueError"
+    },
+    "cond": {
+     "a": null,
+     "b": null
+    },
+    "at_start": false,
+    "raises": [
+     {
+      "side": "b",
+      "type": "ValueError",
+      "msg": "could not convert string to float: 'n/a'",
+      "seq": 58
+     }
+    ]
+   },
+   "note": ""
+  },
+  {
+   "id": 12,
+   "kind": "MISSING_CALL",
+   "side": "a",
+   "a": {
+    "seq": 60,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 30,
+    "ei": "main>main@41#1>total@36#1[24:4]",
+    "qual": "total"
+   },
+   "b": {
+    "seq": 55,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 26,
+    "ei": "main>main@41#1>total@36#1[24:4]",
+    "qual": "total"
+   },
+   "vars": [],
+   "region": 1,
+   "group": "shop.py:30",
+   "downstream": false,
+   "detail": {
+    "qual": "rate_for",
+    "file": "shop.py",
+    "callsite": 30,
+    "steps": 2,
+    "calls": 0
+   },
+   "note": ""
+  },
+  {
+   "id": 13,
+   "kind": "EXTRA_ITERATION",
+   "side": "b",
+   "a": {
+    "seq": 59,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 30,
+    "ei": "main>main@41#1>total@36#1[24:4]",
+    "qual": "total"
+   },
+   "b": {
+    "seq": 66,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 24,
+    "ei": "main>main@41#1>total@36#1[24:5]",
+    "qual": "total"
+   },
+   "vars": [],
+   "region": 1,
+   "group": "shop.py:24",
+   "downstream": false,
+   "detail": {
+    "header": 24,
+    "index": 5,
+    "header_value": "amount='30.00', name='Hooli', region='US'",
+    "steps": 7
+   },
+   "note": ""
+  },
+  {
+   "id": 14,
+   "kind": "VALUE",
+   "side": "both",
+   "a": {
+    "seq": 66,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 31,
+    "ei": "main>main@41#1>total@36#1[24:5]",
+    "qual": "total"
+   },
+   "b": {
+    "seq": 79,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 31,
+    "ei": "main>main@41#1>total@36#1[24:6]",
+    "qual": "total"
+   },
+   "vars": [
+    {
+     "name": "<return>",
+     "a": "296.6",
+     "b": "299.5",
+     "downstream": true
+    }
+   ],
+   "region": null,
+   "group": "shop.py:31",
+   "downstream": true,
+   "detail": {
+    "where": "return"
+   },
+   "note": ""
+  },
+  {
+   "id": 15,
+   "kind": "OUTPUT",
+   "side": "both",
+   "a": {
+    "seq": 67,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 37,
+    "ei": "main>main@41#1",
+    "qual": "main"
+   },
+   "b": {
+    "seq": 80,
+    "fid": 2,
+    "file": "shop.py",
+    "line": 37,
+    "ei": "main>main@41#1",
+    "qual": "main"
+   },
+   "vars": [],
+   "region": 1,
+   "group": "shop.py:37",
+   "downstream": false,
+   "detail": {
+    "stream": "stdout",
+    "line": 1,
+    "col": 12,
+    "a_text": "customers: 4",
+    "b_text": "customers: 5"
+   },
+   "note": ""
+  },
+  {
+   "id": 16,
+   "kind": "OUTPUT",
+   "side": "both",
+   "a": null,
+   "b": {
+    "seq": 63,
+    "fid": 4,
+    "file": "shop.py",
+    "line": 28,
+    "ei": "main>main@41#1>total@36#1[24:4]",
+    "qual": "total"
+   },
+   "vars": [],
+   "region": 1,
+   "group": "shop.py:28",
+   "downstream": false,
+   "detail": {
+    "stream": "stderr",
+    "line": 1,
+    "col": 1,
+    "a_text": "",
+    "b_text": "skip Umbrella: could not convert string to float: 'n/a'"
+   },
+   "note": ""
+  }
+ ],
+ "regions": [
+  {
+   "id": 0,
+   "a": [
+    51,
+    53
+   ],
+   "b": [
+    51,
+    53
+   ],
+   "fork": 7,
+   "fork_line": 13,
+   "file": "shop.py",
+   "rejoin": {
+    "a": 54,
+    "b": 54,
+    "line": 25,
+    "file": "shop.py"
+   },
+   "divergences": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": 1,
+   "a": [
+    57,
+    63
+   ],
+   "b": [
+    57,
+    75
+   ],
+   "fork": 10,
+   "fork_line": 19,
+   "file": "shop.py",
+   "rejoin": {
+    "a": 64,
+    "b": 77,
+    "line": 24,
+    "file": "shop.py"
+   },
+   "divergences": [
+    10,
+    11,
+    12,
+    13,
+    15,
+    16
+   ]
+  }
+ ],
+ "chains": {
+  "fork": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 50,
+     "b": 50
+    },
+    "file": "shop.py",
+    "line": 13,
+    "var": "region",
+    "a": "'EU'",
+    "b": "'EU '",
+    "edge": "control",
+    "note": "if region == \"EU\":"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 48,
+     "b": 48
+    },
+    "file": "shop.py",
+    "line": 30,
+    "var": "region",
+    "a": "'EU'",
+    "b": "'EU '",
+    "edge": "param",
+    "note": "out += net * (1 + rate_for(region))"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 42,
+     "b": 42
+    },
+    "file": "shop.py",
+    "line": 24,
+    "var": "region",
+    "a": "'EU'",
+    "b": "'EU '",
+    "edge": "data",
+    "note": "for name, region, amount in rows:"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 17,
+     "b": 17
+    },
+    "file": "shop.py",
+    "line": 36,
+    "var": "rows",
+    "a": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+     "8038bbc4eab9",
+     "list"
+    ],
+    "b": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+     "3f5fac239c43",
+     "list"
+    ],
+    "edge": "param",
+    "note": "t = total(rows)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 11,
+     "b": 11
+    },
+    "file": "shop.py",
+    "line": 35,
+    "var": "rows",
+    "a": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+     "8038bbc4eab9",
+     "list"
+    ],
+    "b": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+     "3f5fac239c43",
+     "list"
+    ],
+    "edge": "data",
+    "note": "rows = load(sys.argv[1])"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "file": "shop.py",
+    "line": 9,
+    "var": null,
+    "a": null,
+    "b": null,
+    "edge": "return",
+    "note": "return [line.rstrip(\"\\n\").split(\";\") for line in fh]"
+   },
+   {
+    "origin": "INPUT",
+    "label": "input data: data/invoices.csv line 3",
+    "file": "shop.py",
+    "line": 9,
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "detail": {
+     "source": "data/invoices.csv",
+     "source_line": 3
+    }
+   }
+  ],
+  "group:0": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 11,
+     "b": 11
+    },
+    "file": "shop.py",
+    "line": 35,
+    "var": "rows",
+    "a": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+     "8038bbc4eab9",
+     "list"
+    ],
+    "b": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+     "3f5fac239c43",
+     "list"
+    ],
+    "edge": "data",
+    "note": "rows = load(sys.argv[1])"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "file": "shop.py",
+    "line": 9,
+    "var": null,
+    "a": null,
+    "b": null,
+    "edge": "return",
+    "note": "return [line.rstrip(\"\\n\").split(\";\") for line in fh]"
+   },
+   {
+    "origin": "INPUT",
+    "label": "input data: data/invoices.csv line 3",
+    "file": "shop.py",
+    "line": 9,
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "detail": {
+     "source": "data/invoices.csv",
+     "source_line": 3
+    }
+   }
+  ],
+  "group:10": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 57,
+     "b": 57
+    },
+    "file": "shop.py",
+    "line": 19,
+    "var": "text",
+    "a": "'15.00'",
+    "b": "'n/a'",
+    "edge": "data",
+    "note": "return float(text)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 55,
+     "b": 55
+    },
+    "file": "shop.py",
+    "line": 26,
+    "var": "amount",
+    "a": "'15.00'",
+    "b": "'n/a'",
+    "edge": "param",
+    "note": "net = parse_amount(amount)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 53,
+     "b": 53
+    },
+    "file": "shop.py",
+    "line": 24,
+    "var": "amount",
+    "a": "'15.00'",
+    "b": "'n/a'",
+    "edge": "data",
+    "note": "for name, region, amount in rows:"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 17,
+     "b": 17
+    },
+    "file": "shop.py",
+    "line": 36,
+    "var": "rows",
+    "a": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+     "8038bbc4eab9",
+     "list"
+    ],
+    "b": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+     "3f5fac239c43",
+     "list"
+    ],
+    "edge": "param",
+    "note": "t = total(rows)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 11,
+     "b": 11
+    },
+    "file": "shop.py",
+    "line": 35,
+    "var": "rows",
+    "a": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+     "8038bbc4eab9",
+     "list"
+    ],
+    "b": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+     "3f5fac239c43",
+     "list"
+    ],
+    "edge": "data",
+    "note": "rows = load(sys.argv[1])"
+   },
+   {
+    "origin": "INPUT",
+    "label": "input data: data/invoices.csv line 4",
+    "file": "shop.py",
+    "line": 9,
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "detail": {
+     "source": "data/invoices.csv",
+     "source_line": 4
+    }
+   }
+  ],
+  "out:a:67": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 67,
+     "b": 80
+    },
+    "file": "shop.py",
+    "line": 37,
+    "var": "rows",
+    "a": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+     "8038bbc4eab9",
+     "list"
+    ],
+    "b": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+     "3f5fac239c43",
+     "list"
+    ],
+    "edge": "data",
+    "note": "print(\"customers:\", len(rows))"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 11,
+     "b": 11
+    },
+    "file": "shop.py",
+    "line": 35,
+    "var": "rows",
+    "a": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+     "8038bbc4eab9",
+     "list"
+    ],
+    "b": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+     "3f5fac239c43",
+     "list"
+    ],
+    "edge": "data",
+    "note": "rows = load(sys.argv[1])"
+   },
+   {
+    "origin": "INPUT",
+    "label": "input data: data/invoices.csv line 5",
+    "file": "shop.py",
+    "line": 9,
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "detail": {
+     "source": "data/invoices.csv",
+     "source_line": 5
+    }
+   }
+  ],
+  "out:b:80": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 67,
+     "b": 80
+    },
+    "file": "shop.py",
+    "line": 37,
+    "var": "rows",
+    "a": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+     "8038bbc4eab9",
+     "list"
+    ],
+    "b": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+     "3f5fac239c43",
+     "list"
+    ],
+    "edge": "data",
+    "note": "print(\"customers:\", len(rows))"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 11,
+     "b": 11
+    },
+    "file": "shop.py",
+    "line": 35,
+    "var": "rows",
+    "a": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+     "8038bbc4eab9",
+     "list"
+    ],
+    "b": [
+     "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+     "3f5fac239c43",
+     "list"
+    ],
+    "edge": "data",
+    "note": "rows = load(sys.argv[1])"
+   },
+   {
+    "origin": "INPUT",
+    "label": "input data: data/invoices.csv line 5",
+    "file": "shop.py",
+    "line": 9,
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "detail": {
+     "source": "data/invoices.csv",
+     "source_line": 5
+    }
+   }
+  ],
+  "out:a:69": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 69,
+     "b": 82
+    },
+    "file": "shop.py",
+    "line": 38,
+    "var": "t",
+    "a": "296.6",
+    "b": "299.5",
+    "edge": "data",
+    "note": "print(\"total:\", t)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 17,
+     "b": 17
+    },
+    "file": "shop.py",
+    "line": 36,
+    "var": "t",
+    "a": "296.6",
+    "b": "299.5",
+    "edge": "data",
+    "note": "t = total(rows)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 48,
+     "b": 48
+    },
+    "file": "shop.py",
+    "line": 30,
+    "var": "out",
+    "a": "278.6",
+    "b": "269.5",
+    "edge": "data",
+    "note": "out += net * (1 + rate_for(region))"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 52,
+     "b": 52
+    },
+    "file": "shop.py",
+    "line": 14,
+    "var": null,
+    "a": null,
+    "b": null,
+    "edge": "return",
+    "note": "return EU_RATE  vs  return 0.0",
+    "b_line": 15
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 50,
+     "b": 50
+    },
+    "file": "shop.py",
+    "line": 13,
+    "var": "region",
+    "a": "'EU'",
+    "b": "'EU '",
+    "edge": "control",
+    "note": "if region == \"EU\":"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 42,
+     "b": 42
+    },
+    "file": "shop.py",
+    "line": 24,
+    "var": "region",
+    "a": "'EU'",
+    "b": "'EU '",
+    "edge": "data",
+    "note": "for name, region, amount in rows:"
+   },
+   {
+    "origin": "INPUT",
+    "label": "input data: data/invoices.csv line 3",
+    "file": "shop.py",
+    "line": 9,
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "detail": {
+     "source": "data/invoices.csv",
+     "source_line": 3
+    }
+   }
+  ],
+  "out:b:82": [
+   {
+    "side": "both",
+    "seq": {
+     "a": 69,
+     "b": 82
+    },
+    "file": "shop.py",
+    "line": 38,
+    "var": "t",
+    "a": "296.6",
+    "b": "299.5",
+    "edge": "data",
+    "note": "print(\"total:\", t)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 17,
+     "b": 17
+    },
+    "file": "shop.py",
+    "line": 36,
+    "var": "t",
+    "a": "296.6",
+    "b": "299.5",
+    "edge": "data",
+    "note": "t = total(rows)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 48,
+     "b": 48
+    },
+    "file": "shop.py",
+    "line": 30,
+    "var": "out",
+    "a": "278.6",
+    "b": "269.5",
+    "edge": "data",
+    "note": "out += net * (1 + rate_for(region))"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 52,
+     "b": 52
+    },
+    "file": "shop.py",
+    "line": 14,
+    "var": null,
+    "a": null,
+    "b": null,
+    "edge": "return",
+    "note": "return EU_RATE  vs  return 0.0",
+    "b_line": 15
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 50,
+     "b": 50
+    },
+    "file": "shop.py",
+    "line": 13,
+    "var": "region",
+    "a": "'EU'",
+    "b": "'EU '",
+    "edge": "control",
+    "note": "if region == \"EU\":"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 42,
+     "b": 42
+    },
+    "file": "shop.py",
+    "line": 24,
+    "var": "region",
+    "a": "'EU'",
+    "b": "'EU '",
+    "edge": "data",
+    "note": "for name, region, amount in rows:"
+   },
+   {
+    "origin": "INPUT",
+    "label": "input data: data/invoices.csv line 3",
+    "file": "shop.py",
+    "line": 9,
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "detail": {
+     "source": "data/invoices.csv",
+     "source_line": 3
+    }
+   }
+  ],
+  "out:b:63": [
+   {
+    "side": "b",
+    "seq": {
+     "a": null,
+     "b": 63
+    },
+    "file": "shop.py",
+    "line": 28,
+    "var": "e",
+    "a": null,
+    "b": [
+     "ValueError(\"could not convert string to float: 'n/a'\")",
+     "35fa45647a5b",
+     "ValueError"
+    ],
+    "edge": "data",
+    "note": "print(f\"skip {name}: {e}\", file=sys.stderr)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 57,
+     "b": 57
+    },
+    "file": "shop.py",
+    "line": 19,
+    "var": "text",
+    "a": "'15.00'",
+    "b": "'n/a'",
+    "edge": "data",
+    "note": "return float(text)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 55,
+     "b": 55
+    },
+    "file": "shop.py",
+    "line": 26,
+    "var": "amount",
+    "a": "'15.00'",
+    "b": "'n/a'",
+    "edge": "param",
+    "note": "net = parse_amount(amount)"
+   },
+   {
+    "side": "both",
+    "seq": {
+     "a": 53,
+     "b": 53
+    },
+    "file": "shop.py",
+    "line": 24,
+    "var": "amount",
+    "a": "'15.00'",
+    "b": "'n/a'",
+    "edge": "data",
+    "note": "for name, region, amount in rows:"
+   },
+   {
+    "origin": "INPUT",
+    "label": "input data: data/invoices.csv line 4",
+    "file": "shop.py",
+    "line": 9,
+    "side": "both",
+    "seq": {
+     "a": 14,
+     "b": 14
+    },
+    "detail": {
+     "source": "data/invoices.csv",
+     "source_line": 4
+    }
+   }
+  ]
+ },
+ "timeline": {
+  "segments": [
+   {
+    "t": "same",
+    "n": 35,
+    "a": [
+     1,
+     50
+    ],
+    "b": [
+     1,
+     50
+    ],
+    "label": "main"
+   },
+   {
+    "t": "fork",
+    "region": 0,
+    "na": 2,
+    "nb": 2,
+    "a": [
+     51,
+     53
+    ],
+    "b": [
+     51,
+     53
+    ],
+    "label": "shop.py:13"
+   },
+   {
+    "t": "same",
+    "n": 2,
+    "a": [
+     54,
+     55
+    ],
+    "b": [
+     54,
+     55
+    ],
+    "label": "main>main@41#1"
+   },
+   {
+    "t": "fork",
+    "region": 1,
+    "na": 4,
+    "nb": 11,
+    "a": [
+     57,
+     62
+    ],
+    "b": [
+     57,
+     75
+    ],
+    "label": "shop.py:19"
+   },
+   {
+    "t": "same",
+    "n": 4,
+    "a": [
+     64,
+     69
+    ],
+    "b": [
+     77,
+     82
+    ],
+    "label": "main>main@41#1"
+   }
+  ],
+  "stations": [
+   {
+    "t": "call",
+    "a": 0,
+    "b": 0,
+    "label": "main",
+    "div": null
+   },
+   {
+    "t": "call",
+    "a": 10,
+    "b": 10,
+    "label": "main",
+    "div": null
+   },
+   {
+    "t": "div",
+    "a": 11,
+    "b": 11,
+    "label": "VALUE shop.py:35",
+    "div": 0
+   },
+   {
+    "t": "div",
+    "a": 16,
+    "b": 16,
+    "label": "VALUE shop.py:9",
+    "div": 1
+   },
+   {
+    "t": "fork",
+    "a": 51,
+    "b": 51,
+    "label": "CONTROL shop.py:13",
+    "div": 7
+   },
+   {
+    "t": "exc",
+    "a": 57,
+    "b": 57,
+    "label": "ValueError",
+    "div": 10
+   },
+   {
+    "t": "div",
+    "a": null,
+    "b": 63,
+    "label": "OUTPUT shop.py:28",
+    "div": 16
+   },
+   {
+    "t": "out",
+    "a": null,
+    "b": 63,
+    "label": "skip Umbrella: could no…",
+    "div": null
+   },
+   {
+    "t": "div",
+    "a": 59,
+    "b": 62,
+    "label": "CONTROL shop.py:26",
+    "div": 11
+   },
+   {
+    "t": "extra",
+    "a": null,
+    "b": 66,
+    "label": "iteration 5",
+    "div": 13
+   },
+   {
+    "t": "missing",
+    "a": 60,
+    "b": null,
+    "label": "rate_for()",
+    "div": 12
+   },
+   {
+    "t": "div",
+    "a": 67,
+    "b": 80,
+    "label": "OUTPUT shop.py:37",
+    "div": 15
+   },
+   {
+    "t": "out",
+    "a": 67,
+    "b": 80,
+    "label": "customers: 4",
+    "div": null
+   },
+   {
+    "t": "out",
+    "a": 69,
+    "b": 82,
+    "label": "total: 296.6",
+    "div": null
+   },
+   {
+    "t": "exit",
+    "a": 69,
+    "b": 82,
+    "label": "exit 0",
+    "div": null
+   }
+  ],
+  "windows": [
+   {
+    "from": {
+     "a": 1,
+     "b": 1
+    },
+    "to": {
+     "a": 69,
+     "b": 82
+    },
+    "steps": {
+     "a": [
+      [
+       1,
+       1,
+       1,
+       {}
+      ],
+      [
+       2,
+       1,
+       2,
+       {
+        "sys": [
+         "<module 'sys' (built-in)>",
+         "7b63b10916e5",
+         "module"
+        ]
+       }
+      ],
+      [
+       3,
+       1,
+       4,
+       {
+        "EU_RATE": "0.2"
+       }
+      ],
+      [
+       4,
+       1,
+       7,
+       {
+        "load": [
+         "<function load at 0x…>",
+         "4ef35e083d9f",
+         "function"
+        ]
+       }
+      ],
+      [
+       5,
+       1,
+       12,
+       {
+        "rate_for": [
+         "<function rate_for at 0x…>",
+         "d1357f07abac",
+         "function"
+        ]
+       }
+      ],
+      [
+       6,
+       1,
+       18,
+       {
+        "parse_amount": [
+         "<function parse_amount at 0x…>",
+         "9920cef152de",
+         "function"
+        ]
+       }
+      ],
+      [
+       7,
+       1,
+       22,
+       {
+        "total": [
+         "<function total at 0x…>",
+         "13d5fdca7559",
+         "function"
+        ]
+       }
+      ],
+      [
+       8,
+       1,
+       34,
+       {
+        "main": [
+         "<function main at 0x…>",
+         "591c2c156deb",
+         "function"
+        ]
+       }
+      ],
+      [
+       9,
+       1,
+       41,
+       {},
+       [
+        [
+         "R",
+         "None"
+        ]
+       ]
+      ],
+      [
+       11,
+       2,
+       35,
+       {
+        "rows": [
+         "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+         "8038bbc4eab9",
+         "list"
+        ]
+       }
+      ],
+      [
+       13,
+       3,
+       8,
+       {
+        "fh": [
+         "<_io.TextIOWrapper name='data/invoices.csv' mode='r' encoding='utf-8'>",
+         "2c005a0a08f0",
+         "TextIOWrapper"
+        ]
+       }
+      ],
+      [
+       14,
+       3,
+       9,
+       {}
+      ],
+      [
+       15,
+       3,
+       8,
+       {},
+       [
+        [
+         "R",
+         [
+          "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+          "8038bbc4eab9",
+          "list"
+         ]
+        ]
+       ]
+      ],
+      [
+       17,
+       2,
+       36,
+       {
+        "t": "296.6"
+       }
+      ],
+      [
+       19,
+       4,
+       23,
+       {
+        "out": "0.0"
+       }
+      ],
+      [
+       20,
+       4,
+       24,
+       {
+        "name": "'Acme'",
+        "region": "'EU'",
+        "amount": "'120.00'"
+       }
+      ],
+      [
+       21,
+       4,
+       25,
+       {}
+      ],
+      [
+       22,
+       4,
+       26,
+       {
+        "net": "120.0"
+       }
+      ],
+      [
+       24,
+       5,
+       19,
+       {},
+       [
+        [
+         "R",
+         "120.0"
+        ]
+       ]
+      ],
+      [
+       26,
+       4,
+       30,
+       {
+        "out": "144.0"
+       }
+      ],
+      [
+       28,
+       6,
+       13,
+       {}
+      ],
+      [
+       29,
+       6,
+       14,
+       {},
+       [
+        [
+         "R",
+         "0.2"
+        ]
+       ]
+      ],
+      [
+       31,
+       4,
+       24,
+       {
+        "name": "'Globex'",
+        "region": "'US'",
+        "amount": "'80.00'"
+       }
+      ],
+      [
+       32,
+       4,
+       25,
+       {}
+      ],
+      [
+       33,
+       4,
+       26,
+       {
+        "net": "80.0"
+       }
+      ],
+      [
+       35,
+       7,
+       19,
+       {},
+       [
+        [
+         "R",
+         "80.0"
+        ]
+       ]
+      ],
+      [
+       37,
+       4,
+       30,
+       {
+        "out": "224.0"
+       }
+      ],
+      [
+       39,
+       8,
+       13,
+       {}
+      ],
+      [
+       40,
+       8,
+       15,
+       {},
+       [
+        [
+         "R",
+         "0.0"
+        ]
+       ]
+      ],
+      [
+       42,
+       4,
+       24,
+       {
+        "name": "'Initech'",
+        "region": "'EU'",
+        "amount": "'45.50'"
+       }
+      ],
+      [
+       43,
+       4,
+       25,
+       {}
+      ],
+      [
+       44,
+       4,
+       26,
+       {
+        "net": "45.5"
+       }
+      ],
+      [
+       46,
+       9,
+       19,
+       {},
+       [
+        [
+         "R",
+         "45.5"
+        ]
+       ]
+      ],
+      [
+       48,
+       4,
+       30,
+       {
+        "out": "278.6"
+       }
+      ],
+      [
+       50,
+       10,
+       13,
+       {}
+      ],
+      [
+       51,
+       10,
+       14,
+       {},
+       [
+        [
+         "R",
+         "0.2"
+        ]
+       ]
+      ],
+      [
+       53,
+       4,
+       24,
+       {
+        "name": "'Umbrella'",
+        "amount": "'15.00'"
+       }
+      ],
+      [
+       54,
+       4,
+       25,
+       {}
+      ],
+      [
+       55,
+       4,
+       26,
+       {
+        "net": "15.0"
+       }
+      ],
+      [
+       57,
+       11,
+       19,
+       {},
+       [
+        [
+         "R",
+         "15.0"
+        ]
+       ]
+      ],
+      [
+       59,
+       4,
+       30,
+       {
+        "out": "296.6"
+       }
+      ],
+      [
+       61,
+       12,
+       13,
+       {}
+      ],
+      [
+       62,
+       12,
+       14,
+       {},
+       [
+        [
+         "R",
+         "0.2"
+        ]
+       ]
+      ],
+      [
+       64,
+       4,
+       24,
+       {}
+      ],
+      [
+       65,
+       4,
+       31,
+       {},
+       [
+        [
+         "R",
+         "296.6"
+        ]
+       ]
+      ],
+      [
+       67,
+       2,
+       37,
+       {},
+       [
+        [
+         "O",
+         "1",
+         "customers: 4\n"
+        ]
+       ]
+      ],
+      [
+       69,
+       2,
+       38,
+       {},
+       [
+        [
+         "O",
+         "1",
+         "total: 296.6\n"
+        ],
+        [
+         "R",
+         "None"
+        ]
+       ]
+      ]
+     ],
+     "b": [
+      [
+       1,
+       1,
+       1,
+       {}
+      ],
+      [
+       2,
+       1,
+       2,
+       {
+        "sys": [
+         "<module 'sys' (built-in)>",
+         "7b63b10916e5",
+         "module"
+        ]
+       }
+      ],
+      [
+       3,
+       1,
+       4,
+       {
+        "EU_RATE": "0.2"
+       }
+      ],
+      [
+       4,
+       1,
+       7,
+       {
+        "load": [
+         "<function load at 0x…>",
+         "4ef35e083d9f",
+         "function"
+        ]
+       }
+      ],
+      [
+       5,
+       1,
+       12,
+       {
+        "rate_for": [
+         "<function rate_for at 0x…>",
+         "d1357f07abac",
+         "function"
+        ]
+       }
+      ],
+      [
+       6,
+       1,
+       18,
+       {
+        "parse_amount": [
+         "<function parse_amount at 0x…>",
+         "9920cef152de",
+         "function"
+        ]
+       }
+      ],
+      [
+       7,
+       1,
+       22,
+       {
+        "total": [
+         "<function total at 0x…>",
+         "13d5fdca7559",
+         "function"
+        ]
+       }
+      ],
+      [
+       8,
+       1,
+       34,
+       {
+        "main": [
+         "<function main at 0x…>",
+         "591c2c156deb",
+         "function"
+        ]
+       }
+      ],
+      [
+       9,
+       1,
+       41,
+       {},
+       [
+        [
+         "R",
+         "None"
+        ]
+       ]
+      ],
+      [
+       11,
+       2,
+       35,
+       {
+        "rows": [
+         "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+         "3f5fac239c43",
+         "list"
+        ]
+       }
+      ],
+      [
+       13,
+       3,
+       8,
+       {
+        "fh": [
+         "<_io.TextIOWrapper name='data/invoices.csv' mode='r' encoding='utf-8'>",
+         "2c005a0a08f0",
+         "TextIOWrapper"
+        ]
+       }
+      ],
+      [
+       14,
+       3,
+       9,
+       {}
+      ],
+      [
+       15,
+       3,
+       8,
+       {},
+       [
+        [
+         "R",
+         [
+          "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+          "3f5fac239c43",
+          "list"
+         ]
+        ]
+       ]
+      ],
+      [
+       17,
+       2,
+       36,
+       {
+        "t": "299.5"
+       }
+      ],
+      [
+       19,
+       4,
+       23,
+       {
+        "out": "0.0"
+       }
+      ],
+      [
+       20,
+       4,
+       24,
+       {
+        "name": "'Acme'",
+        "region": "'EU'",
+        "amount": "'120.00'"
+       }
+      ],
+      [
+       21,
+       4,
+       25,
+       {}
+      ],
+      [
+       22,
+       4,
+       26,
+       {
+        "net": "120.0"
+       }
+      ],
+      [
+       24,
+       5,
+       19,
+       {},
+       [
+        [
+         "R",
+         "120.0"
+        ]
+       ]
+      ],
+      [
+       26,
+       4,
+       30,
+       {
+        "out": "144.0"
+       }
+      ],
+      [
+       28,
+       6,
+       13,
+       {}
+      ],
+      [
+       29,
+       6,
+       14,
+       {},
+       [
+        [
+         "R",
+         "0.2"
+        ]
+       ]
+      ],
+      [
+       31,
+       4,
+       24,
+       {
+        "name": "'Globex'",
+        "region": "'US'",
+        "amount": "'80.00'"
+       }
+      ],
+      [
+       32,
+       4,
+       25,
+       {}
+      ],
+      [
+       33,
+       4,
+       26,
+       {
+        "net": "80.0"
+       }
+      ],
+      [
+       35,
+       7,
+       19,
+       {},
+       [
+        [
+         "R",
+         "80.0"
+        ]
+       ]
+      ],
+      [
+       37,
+       4,
+       30,
+       {
+        "out": "224.0"
+       }
+      ],
+      [
+       39,
+       8,
+       13,
+       {}
+      ],
+      [
+       40,
+       8,
+       15,
+       {},
+       [
+        [
+         "R",
+         "0.0"
+        ]
+       ]
+      ],
+      [
+       42,
+       4,
+       24,
+       {
+        "name": "'Initech'",
+        "region": "'EU '",
+        "amount": "'45.50'"
+       }
+      ],
+      [
+       43,
+       4,
+       25,
+       {}
+      ],
+      [
+       44,
+       4,
+       26,
+       {
+        "net": "45.5"
+       }
+      ],
+      [
+       46,
+       9,
+       19,
+       {},
+       [
+        [
+         "R",
+         "45.5"
+        ]
+       ]
+      ],
+      [
+       48,
+       4,
+       30,
+       {
+        "out": "269.5"
+       }
+      ],
+      [
+       50,
+       10,
+       13,
+       {}
+      ],
+      [
+       51,
+       10,
+       15,
+       {},
+       [
+        [
+         "R",
+         "0.0"
+        ]
+       ]
+      ],
+      [
+       53,
+       4,
+       24,
+       {
+        "name": "'Umbrella'",
+        "region": "'EU'",
+        "amount": "'n/a'"
+       }
+      ],
+      [
+       54,
+       4,
+       25,
+       {}
+      ],
+      [
+       55,
+       4,
+       26,
+       {},
+       [
+        [
+         "X",
+         "ValueError",
+         "could not convert string to float: 'n/a'"
+        ],
+        [
+         "H"
+        ]
+       ]
+      ],
+      [
+       57,
+       11,
+       19,
+       {},
+       [
+        [
+         "X",
+         "ValueError",
+         "could not convert string to float: 'n/a'"
+        ],
+        [
+         "U"
+        ]
+       ]
+      ],
+      [
+       62,
+       4,
+       27,
+       {
+        "e": [
+         "ValueError(\"could not convert string to float: 'n/a'\")",
+         "35fa45647a5b",
+         "ValueError"
+        ]
+       }
+      ],
+      [
+       63,
+       4,
+       28,
+       {},
+       [
+        [
+         "O",
+         "2",
+         "skip Umbrella: could not convert string to float: 'n/a'\n"
+        ]
+       ]
+      ],
+      [
+       65,
+       4,
+       29,
+       {
+        "e": null
+       }
+      ],
+      [
+       66,
+       4,
+       24,
+       {
+        "name": "'Hooli'",
+        "region": "'US'",
+        "amount": "'30.00'"
+       }
+      ],
+      [
+       67,
+       4,
+       25,
+       {}
+      ],
+      [
+       68,
+       4,
+       26,
+       {
+        "net": "30.0"
+       }
+      ],
+      [
+       70,
+       12,
+       19,
+       {},
+       [
+        [
+         "R",
+         "30.0"
+        ]
+       ]
+      ],
+      [
+       72,
+       4,
+       30,
+       {
+        "out": "299.5"
+       }
+      ],
+      [
+       74,
+       13,
+       13,
+       {}
+      ],
+      [
+       75,
+       13,
+       15,
+       {},
+       [
+        [
+         "R",
+         "0.0"
+        ]
+       ]
+      ],
+      [
+       77,
+       4,
+       24,
+       {}
+      ],
+      [
+       78,
+       4,
+       31,
+       {},
+       [
+        [
+         "R",
+         "299.5"
+        ]
+       ]
+      ],
+      [
+       80,
+       2,
+       37,
+       {},
+       [
+        [
+         "O",
+         "1",
+         "customers: 5\n"
+        ]
+       ]
+      ],
+      [
+       82,
+       2,
+       38,
+       {},
+       [
+        [
+         "O",
+         "1",
+         "total: 299.5\n"
+        ],
+        [
+         "R",
+         "None"
+        ]
+       ]
+      ]
+     ]
+    },
+    "stacks": {
+     "a": {
+      "1": {
+       "parent": 0,
+       "cid": 1,
+       "line": 0,
+       "ei": "main",
+       "first": 0,
+       "last": 72
+      },
+      "2": {
+       "parent": 1,
+       "cid": 2,
+       "line": 41,
+       "ei": "main>main@41#1",
+       "first": 10,
+       "last": 71
+      },
+      "3": {
+       "parent": 2,
+       "cid": 3,
+       "line": 35,
+       "ei": "main>main@41#1>load@35#1",
+       "first": 12,
+       "last": 16
+      },
+      "4": {
+       "parent": 2,
+       "cid": 4,
+       "line": 36,
+       "ei": "main>main@41#1>total@36#1",
+       "first": 18,
+       "last": 66
+      },
+      "5": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#1",
+       "first": 23,
+       "last": 25
+      },
+      "6": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#1",
+       "first": 27,
+       "last": 30
+      },
+      "7": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#2",
+       "first": 34,
+       "last": 36
+      },
+      "8": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#2",
+       "first": 38,
+       "last": 41
+      },
+      "9": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#3",
+       "first": 45,
+       "last": 47
+      },
+      "10": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+       "first": 49,
+       "last": 52
+      },
+      "11": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#4",
+       "first": 56,
+       "last": 58
+      },
+      "12": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#4",
+       "first": 60,
+       "last": 63
+      }
+     },
+     "b": {
+      "1": {
+       "parent": 0,
+       "cid": 1,
+       "line": 0,
+       "ei": "main",
+       "first": 0,
+       "last": 85
+      },
+      "2": {
+       "parent": 1,
+       "cid": 2,
+       "line": 41,
+       "ei": "main>main@41#1",
+       "first": 10,
+       "last": 84
+      },
+      "3": {
+       "parent": 2,
+       "cid": 3,
+       "line": 35,
+       "ei": "main>main@41#1>load@35#1",
+       "first": 12,
+       "last": 16
+      },
+      "4": {
+       "parent": 2,
+       "cid": 4,
+       "line": 36,
+       "ei": "main>main@41#1>total@36#1",
+       "first": 18,
+       "last": 79
+      },
+      "5": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#1",
+       "first": 23,
+       "last": 25
+      },
+      "6": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#1",
+       "first": 27,
+       "last": 30
+      },
+      "7": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#2",
+       "first": 34,
+       "last": 36
+      },
+      "8": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#2",
+       "first": 38,
+       "last": 41
+      },
+      "9": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#3",
+       "first": 45,
+       "last": 47
+      },
+      "10": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#3",
+       "first": 49,
+       "last": 52
+      },
+      "11": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#4",
+       "first": 56,
+       "last": 59
+      },
+      "12": {
+       "parent": 4,
+       "cid": 5,
+       "line": 26,
+       "ei": "main>main@41#1>total@36#1>parse_amount@26#5",
+       "first": 69,
+       "last": 71
+      },
+      "13": {
+       "parent": 4,
+       "cid": 6,
+       "line": 30,
+       "ei": "main>main@41#1>total@36#1>rate_for@30#4",
+       "first": 73,
+       "last": 76
+      }
+     }
+    },
+    "init": {
+     "a": {
+      "1": {},
+      "2": {},
+      "3": {
+       "path": "'data/invoices.csv'"
+      },
+      "4": {
+       "rows": [
+        "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU', '45.50'], ['Umbrella', 'EU', '15.00']]",
+        "8038bbc4eab9",
+        "list"
+       ]
+      },
+      "5": {
+       "text": "'120.00'"
+      },
+      "6": {
+       "region": "'EU'"
+      },
+      "7": {
+       "text": "'80.00'"
+      },
+      "8": {
+       "region": "'US'"
+      },
+      "9": {
+       "text": "'45.50'"
+      },
+      "10": {
+       "region": "'EU'"
+      },
+      "11": {
+       "text": "'15.00'"
+      },
+      "12": {
+       "region": "'EU'"
+      }
+     },
+     "b": {
+      "1": {},
+      "2": {},
+      "3": {
+       "path": "'data/invoices.csv'"
+      },
+      "4": {
+       "rows": [
+        "[['Acme', 'EU', '120.00'], ['Globex', 'US', '80.00'], ['Initech', 'EU ', '45.50'], ['Umbrella', 'EU', 'n/a'], ['Hooli',…",
+        "3f5fac239c43",
+        "list"
+       ]
+      },
+      "5": {
+       "text": "'120.00'"
+      },
+      "6": {
+       "region": "'EU'"
+      },
+      "7": {
+       "text": "'80.00'"
+      },
+      "8": {
+       "region": "'US'"
+      },
+      "9": {
+       "text": "'45.50'"
+      },
+      "10": {
+       "region": "'EU '"
+      },
+      "11": {
+       "text": "'n/a'"
+      },
+      "12": {
+       "text": "'30.00'"
+      },
+      "13": {
+       "region": "'US'"
+      }
+     }
+    },
+    "pairs": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      13,
+      13
+     ],
+     [
+      14,
+      14
+     ],
+     [
+      15,
+      15
+     ],
+     [
+      17,
+      17
+     ],
+     [
+      19,
+      19
+     ],
+     [
+      20,
+      20
+     ],
+     [
+      21,
+      21
+     ],
+     [
+      22,
+      22
+     ],
+     [
+      24,
+      24
+     ],
+     [
+      26,
+      26
+     ],
+     [
+      28,
+      28
+     ],
+     [
+      29,
+      29
+     ],
+     [
+      31,
+      31
+     ],
+     [
+      32,
+      32
+     ],
+     [
+      33,
+      33
+     ],
+     [
+      35,
+      35
+     ],
+     [
+      37,
+      37
+     ],
+     [
+      39,
+      39
+     ],
+     [
+      40,
+      40
+     ],
+     [
+      42,
+      42
+     ],
+     [
+      43,
+      43
+     ],
+     [
+      44,
+      44
+     ],
+     [
+      46,
+      46
+     ],
+     [
+      48,
+      48
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      51,
+      null
+     ],
+     [
+      null,
+      51
+     ],
+     [
+      53,
+      53
+     ],
+     [
+      54,
+      54
+     ],
+     [
+      55,
+      55
+     ],
+     [
+      57,
+      57
+     ],
+     [
+      59,
+      null
+     ],
+     [
+      61,
+      null
+     ],
+     [
+      62,
+      null
+     ],
+     [
+      null,
+      62
+     ],
+     [
+      null,
+      63
+     ],
+     [
+      null,
+      65
+     ],
+     [
+      null,
+      66
+     ],
+     [
+      null,
+      67
+     ],
+     [
+      null,
+      68
+     ],
+     [
+      null,
+      70
+     ],
+     [
+      null,
+      72
+     ],
+     [
+      null,
+      74
+     ],
+     [
+      null,
+      75
+     ],
+     [
+      64,
+      77
+     ],
+     [
+      65,
+      78
+     ],
+     [
+      67,
+      80
+     ],
+     [
+      69,
+      82
+     ]
+    ]
+   }
+  ],
+  "total": {
+   "a": 47,
+   "b": 54
+  },
+  "density": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    12,
+    0
+   ],
+   [
+    13,
+    0
+   ],
+   [
+    14,
+    0
+   ],
+   [
+    15,
+    0
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    17,
+    1
+   ],
+   [
+    18,
+    1
+   ],
+   [
+    19,
+    0
+   ],
+   [
+    20,
+    0
+   ],
+   [
+    21,
+    0
+   ],
+   [
+    22,
+    0
+   ],
+   [
+    23,
+    0
+   ],
+   [
+    24,
+    0
+   ],
+   [
+    25,
+    0
+   ],
+   [
+    26,
+    0
+   ],
+   [
+    27,
+    0
+   ],
+   [
+    28,
+    0
+   ],
+   [
+    29,
+    0
+   ],
+   [
+    30,
+    0
+   ],
+   [
+    31,
+    0
+   ],
+   [
+    32,
+    0
+   ],
+   [
+    33,
+    0
+   ],
+   [
+    34,
+    0
+   ],
+   [
+    35,
+    0
+   ],
+   [
+    36,
+    0
+   ],
+   [
+    37,
+    0
+   ],
+   [
+    38,
+    0
+   ],
+   [
+    39,
+    0
+   ],
+   [
+    40,
+    0
+   ],
+   [
+    41,
+    0
+   ],
+   [
+    42,
+    1
+   ],
+   [
+    43,
+    0
+   ],
+   [
+    44,
+    0
+   ],
+   [
+    45,
+    0
+   ],
+   [
+    46,
+    0
+   ],
+   [
+    47,
+    0
+   ],
+   [
+    48,
+    1
+   ],
+   [
+    49,
+    1
+   ],
+   [
+    50,
+    0
+   ],
+   [
+    51,
+    1
+   ],
+   [
+    52,
+    1
+   ],
+   [
+    53,
+    1
+   ],
+   [
+    54,
+    0
+   ],
+   [
+    55,
+    0
+   ],
+   [
+    56,
+    0
+   ],
+   [
+    57,
+    1
+   ],
+   [
+    58,
+    0
+   ],
+   [
+    59,
+    2
+   ],
+   [
+    60,
+    1
+   ],
+   [
+    61,
+    0
+   ],
+   [
+    62,
+    0
+   ],
+   [
+    63,
+    0
+   ],
+   [
+    64,
+    0
+   ],
+   [
+    65,
+    0
+   ],
+   [
+    66,
+    1
+   ],
+   [
+    67,
+    1
+   ],
+   [
+    68,
+    0
+   ],
+   [
+    69,
+    0
+   ],
+   [
+    70,
+    0
+   ],
+   [
+    71,
+    0
+   ],
+   [
+    72,
+    0
+   ]
+  ]
+ },
+ "output": {
+  "stdout": {
+   "A": "customers: 4\ntotal: 296.6\n",
+   "B": "customers: 5\ntotal: 299.5\n",
+   "first_diff": {
+    "stream": "stdout",
+    "line": 1,
+    "col": 12,
+    "offset_a": 11,
+    "offset_b": 11,
+    "a_seq": 67,
+    "b_seq": 80,
+    "a_text": "customers: 4",
+    "b_text": "customers: 5"
+   },
+   "spans": {
+    "A": [
+     [
+      0,
+      13,
+      67
+     ],
+     [
+      13,
+      26,
+      69
+     ]
+    ],
+    "B": [
+     [
+      0,
+      13,
+      80
+     ],
+     [
+      13,
+      26,
+      82
+     ]
+    ]
+   },
+   "truncated": {
+    "A": false,
+    "B": false
+   }
+  },
+  "stderr": {
+   "A": "",
+   "B": "skip Umbrella: could not convert string to float: 'n/a'\n",
+   "first_diff": {
+    "stream": "stderr",
+    "line": 1,
+    "col": 1,
+    "offset_a": 0,
+    "offset_b": 0,
+    "a_seq": null,
+    "b_seq": 63,
+    "a_text": "",
+    "b_text": "skip Umbrella: could not convert string to float: 'n/a'"
+   },
+   "spans": {
+    "A": [],
+    "B": [
+     [
+      0,
+      56,
+      63
+     ]
+    ]
+   },
+   "truncated": {
+    "A": false,
+    "B": false
+   }
+  }
+ },
+ "explain": null,
+ "options": {
+  "mask": [],
+  "mask_re": [],
+  "mask_time": false,
+  "builtin_masks": true,
+  "float_tol": 0.0,
+  "max_steps": 2000000,
+  "repr_len": 120,
+  "max_elems": 64,
+  "max_depth": 3,
+  "threads": "main",
+  "process": null,
+  "include": [],
+  "exclude": [],
+  "root": null
+ }
+}
