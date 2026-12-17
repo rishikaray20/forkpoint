@@ -43,8 +43,9 @@ Display and hash have DIFFERENT bounds (docs/INTERFACES.md D11):
   state differ between two runs of the same program): ``repr()`` with every
   digit run replaced by ``#`` (round 2; the display is unchanged);
 * ``threading.Thread`` instances (subclasses included): their class, name
-  (digit runs as ``#``), whether ``start()`` has run, the daemon flag and
-  the fields a subclass adds. Not their repr: once ``start()`` returned,
+  (digit runs as ``#``), whether ``start()`` has run, the daemon flag,
+  its target/args/kwargs (remembered from the first look, since ``run()``
+  deletes them when the thread ends) and the fields a subclass adds. Not their repr: once ``start()`` returned,
   whether the thread is still running or already finished is scheduling,
   not behaviour (and on 3.12 the repr of a running thread would block on
   its state lock, so it would fall back to a field dump).
@@ -385,6 +386,7 @@ def _is_runtime(t: type) -> bool:
 
 
 _THREAD_BASE: list = []  # [frozenset of the fields every Thread instance has], filled lazily
+_THREAD_CALL: dict = {}  # id(thread) -> (weakref, canon of target/args/kwargs)
 
 
 def _is_thread(t: type, th) -> bool:
@@ -410,12 +412,27 @@ def _thread_canon(v: object, th, depth: int, ctx) -> str | None:
         if not _THREAD_BASE:
             _THREAD_BASE.append(frozenset(th.Thread(name="fp", daemon=True).__dict__))
         base = _THREAD_BASE[0]
-        extra = sorted((str(k), val) for k, val in dict.items(d) if k not in base)
-        parts = [f"{k}:{_canon(val, depth + 1, ctx)}" for k, val in extra] if depth < HASH_DEPTH else []
+        extra = sorted((str(n), val) for n, val in dict.items(d) if n not in base)
+        parts = [f"{n}:{_canon(val, depth + 1, ctx)}" for n, val in extra] if depth < HASH_DEPTH else []
+        # target/args/kwargs: Thread.run() deletes them when the thread ends, so
+        # they are remembered from the first look that still finds them
+        call = ""
+        k = id(v)
+        if "_target" in d:
+            call = (f"call:{_canon(dict.get(d, '_target'), depth + 1, ctx)}"
+                    f"({_canon(dict.get(d, '_args'), depth + 1, ctx)},"
+                    f"{_canon(dict.get(d, '_kwargs'), depth + 1, ctx)})")
+            if len(_THREAD_CALL) >= 4096:
+                _THREAD_CALL.clear()
+            _THREAD_CALL[k] = (_wref(v), call)
+        else:
+            ent = _THREAD_CALL.get(k)
+            if ent is not None and ent[0]() is v:
+                call = ent[1]
         state = "started" if flag else "initial"
         daemon = " daemon" if dict.get(d, "_daemonic") is True else ""
         return (f"{_typename(v)}<thread {_digits_out(name) if type(name) is str else '?'} "
-                f"{state}{daemon}>" + ("{" + ",".join(parts) + "}" if parts else ""))
+                f"{state}{daemon}>" + call + ("{" + ",".join(parts) + "}" if parts else ""))
     except KeyboardInterrupt:
         raise
     except BaseException:  # noqa: BLE001

@@ -616,6 +616,22 @@ class RuntimeObjectsAndProtocolExceptions(TempDirMixin, unittest.TestCase):
         self.assertEqual(running[1], done[1])        # the hash does not depend on scheduling
         self.assertNotEqual(before[1], running[1])   # not started yet is a real difference
 
+    def test_thread_hash_keeps_its_args_after_it_ends(self):
+        import threading
+
+        from forkpoint.record.fingerprint import encode
+
+        hashes = []
+        for arg in (1, 1, 2):
+            t = threading.Thread(target=print, args=(arg,), kwargs={"end": ""}, name="w")
+            seen = encode(t)[1]
+            t.start()
+            t.join()
+            self.assertEqual(encode(t)[1], encode(t)[1])
+            hashes.append((seen, encode(t)[1]))
+        self.assertEqual(hashes[0][1], hashes[1][1])
+        self.assertNotEqual(hashes[0][1], hashes[2][1])  # the args still count once run() deleted them
+
     def test_thread_subclass_hash_keeps_its_own_fields(self):
         import threading
 
