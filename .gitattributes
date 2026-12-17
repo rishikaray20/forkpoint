@@ -1,0 +1,5 @@
+# Every text file is LF in the repository and in every checkout (golden
+# files are compared byte for byte; Windows runners default to autocrlf).
+* text=auto eol=lf
+*.png binary
+*.gz binary
