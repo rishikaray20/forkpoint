@@ -170,7 +170,10 @@ code.ic { font: .9em var(--fp-mono); background: rgba(255, 255, 255, .06); borde
 .run.b .run-tag { background: var(--fp-b); box-shadow: 0 0 0 3px var(--fp-b-dim); }
 .run-label { font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40%; flex: 0 0 auto; }
 .run-meta { display: block; color: var(--fp-fg2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  min-width: 5.5em; flex: 0 50 auto; }
+  min-width: 5.5em; flex: 0 100000 auto; }
+/* flex shrinks in proportion to factor x size, so a factor of 50 still took a
+   pixel or two from the command (wider fonts on Linux); this one makes the meta
+   give way first, all of it down to its min-width, before the command shrinks */
 .run-meta .sep { display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: var(--fp-fg3); margin: 0 6px; vertical-align: middle; }
 .run-cmd { font: 12px var(--fp-mono); color: var(--fp-fg3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 40px; flex: 0 1 auto; }
 .run-cmd.split { display: flex; min-width: 0; }
