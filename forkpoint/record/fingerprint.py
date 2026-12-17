@@ -41,7 +41,13 @@ Display and hash have DIFFERENT bounds (docs/INTERFACES.md D11):
 * objects of the threading / _thread / multiprocessing / concurrent.futures
   / asyncio modules (thread idents, pids and OS handles in their repr or
   state differ between two runs of the same program): ``repr()`` with every
-  digit run replaced by ``#`` (round 2; the display is unchanged).
+  digit run replaced by ``#`` (round 2; the display is unchanged);
+* ``threading.Thread`` instances (subclasses included): their class, name
+  (digit runs as ``#``), whether ``start()`` has run, the daemon flag and
+  the fields a subclass adds. Not their repr: once ``start()`` returned,
+  whether the thread is still running or already finished is scheduling,
+  not behaviour (and on 3.12 the repr of a running thread would block on
+  its state lock, so it would fall back to a field dump).
 
 ``repr()`` of an object is called at most ONCE per encode; display and hash
 use the same result. Inside a recording process (``enable_repr_cache``) a
@@ -378,6 +384,44 @@ def _is_runtime(t: type) -> bool:
     return False
 
 
+_THREAD_BASE: list = []  # [frozenset of the fields every Thread instance has], filled lazily
+
+
+def _is_thread(t: type, th) -> bool:
+    try:
+        return issubclass(t, th.Thread)
+    except BaseException:  # noqa: BLE001
+        return False
+
+
+def _thread_canon(v: object, th, depth: int, ctx) -> str | None:
+    """A thread as the program made it: class, name, started or not, daemon, and
+    the fields a subclass adds. Read from its ``__dict__``, so no property or
+    lock is touched; None (use the generic path) if it does not look like one."""
+    try:
+        d = object.__getattribute__(v, "__dict__")
+        if not isinstance(d, dict):
+            return None
+        ev = dict.get(d, "_started")
+        flag = None if ev is None else object.__getattribute__(ev, "__dict__").get("_flag")
+        if type(flag) is not bool:
+            return None
+        name = dict.get(d, "_name")
+        if not _THREAD_BASE:
+            _THREAD_BASE.append(frozenset(th.Thread(name="fp", daemon=True).__dict__))
+        base = _THREAD_BASE[0]
+        extra = sorted((str(k), val) for k, val in dict.items(d) if k not in base)
+        parts = [f"{k}:{_canon(val, depth + 1, ctx)}" for k, val in extra] if depth < HASH_DEPTH else []
+        state = "started" if flag else "initial"
+        daemon = " daemon" if dict.get(d, "_daemonic") is True else ""
+        return (f"{_typename(v)}<thread {_digits_out(name) if type(name) is str else '?'} "
+                f"{state}{daemon}>" + ("{" + ",".join(parts) + "}" if parts else ""))
+    except KeyboardInterrupt:
+        raise
+    except BaseException:  # noqa: BLE001
+        return None
+
+
 def _digits_out(s: str) -> str:
     out = []
     prev = False
@@ -613,6 +657,11 @@ def _canon(v, depth: int, ctx: _Ctx) -> str:
             return _canon_container(v, name, n, depth + 1, ctx)
         finally:
             ctx.path.discard(id(v))
+    th = _sys.modules.get("threading")
+    if th is not None and _is_thread(t, th):
+        c = _thread_canon(v, th, depth, ctx)
+        if c is not None:
+            return c
     if _is_runtime(t):
         return _digits_out(ctx.repr_of(v))
     if _is_plain_instance(v) and not _has_custom_repr(t) and depth < HASH_DEPTH:

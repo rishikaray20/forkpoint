@@ -600,6 +600,44 @@ class RuntimeObjectsAndProtocolExceptions(TempDirMixin, unittest.TestCase):
         self.assertNotEqual(encs[0][1:], [], encs)
         self.assertEqual(encs[0][1], encs[1][1])  # same hash although the idents differ
 
+    def test_thread_hash_ignores_whether_it_already_finished(self):
+        import threading
+
+        from forkpoint.record.fingerprint import encode
+
+        gate = threading.Event()
+        t = threading.Thread(target=gate.wait, name="w")
+        before = encode(t)
+        t.start()
+        running = encode(t)
+        gate.set()
+        t.join()
+        done = encode(t)
+        self.assertEqual(running[1], done[1])        # the hash does not depend on scheduling
+        self.assertNotEqual(before[1], running[1])   # not started yet is a real difference
+
+    def test_thread_subclass_hash_keeps_its_own_fields(self):
+        import threading
+
+        from forkpoint.record.fingerprint import encode
+
+        class Job(threading.Thread):
+            def __init__(self, n):
+                super().__init__(name="job")
+                self.n = n
+
+            def run(self):
+                pass
+
+        a, b, c = Job(1), Job(1), Job(2)
+        self.assertEqual(encode(a)[1], encode(b)[1])
+        self.assertNotEqual(encode(a)[1], encode(c)[1])  # a subclass field is behaviour
+        self.assertNotEqual(encode(Job(1))[1], encode(threading.Thread(name="job"))[1])
+        named = [threading.Thread(name=f"w{i}") for i in range(3)]
+        n0 = threading.active_count()
+        self.assertEqual(len({encode(x)[1] for x in named}), 1)  # digit runs as '#' (D44)
+        self.assertEqual(threading.active_count(), n0)
+
     def test_identical_threaded_runs(self):
         write(self.tmp, {"thr.py": """
             import sys, threading
